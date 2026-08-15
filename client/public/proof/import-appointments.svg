@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" role="img" aria-label="Import appointments from CSV">
+  <rect width="480" height="200" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="36" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#0f172a">Import appointments</text>
+  <rect x="24" y="52" width="432" height="80" rx="8" fill="#fff" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+  <text x="240" y="98" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#64748b">Drop CSV file or click to upload</text>
+  <rect x="24" y="148" width="120" height="32" rx="16" fill="#2196F3"/>
+  <text x="84" y="168" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#fff">Import</text>
+</svg>

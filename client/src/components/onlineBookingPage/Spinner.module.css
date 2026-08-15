@@ -1,0 +1,38 @@
+/* Spinner.module.css — matches OnlineBookingPage design system */
+
+.spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.loader {
+  border-radius: 50%;
+  border-style: solid;
+  border-color: #E6E3DE;
+  border-top-color: #1A1A2E;
+  animation: spin 0.75s linear infinite;
+}
+
+.small .loader {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+}
+
+.medium .loader {
+  width: 36px;
+  height: 36px;
+  border-width: 3px;
+}
+
+.large .loader {
+  width: 52px;
+  height: 52px;
+  border-width: 4px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

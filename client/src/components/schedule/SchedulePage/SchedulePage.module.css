@@ -1,0 +1,279 @@
+﻿:root {
+  --color-accent: #2196F3;
+  --color-primary-text: #212121;
+  --color-secondary-text: #757575;
+  --color-grid-line: #F0F0F0;
+  --color-inactive-button: #E0E0E0;
+  --color-controls-background: #F8F8F8;
+}
+.schedulePage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.schedulePage__controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 10px;
+  background-color: var(--color-controls-background);
+  border-bottom: 1px solid var(--color-grid-line);
+  min-height: 72px;
+  width: 100%;
+}
+.schedulePage__viewToggle {
+  display: flex;
+  border: 1px solid var(--color-controls-background);
+  border-radius: 4px;
+  overflow: hidden;
+  height: 44px;
+  justify-self: flex-start; 
+}
+.schedulePage__viewButton {
+  background-color: transparent;
+  color: var(--color-secondary-text) !important;
+  border: none;
+  width: 100px;
+  height: 44px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  font-family: 'Inter';
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+  line-height: 1;
+  letter-spacing: 2%;
+}
+.schedulePage__viewButton:not(:last-child) {
+  border-right: 1px solid var(--color-grid-line);
+}
+.schedulePage__viewButton_active {
+  background-color: var(--color-accent);
+  color: white !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  font-weight: 500;
+}
+.schedulePage__periodNav {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  height: 44px;
+  box-sizing: border-box;
+  justify-self: center; 
+}
+.schedulePage__navArrow {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--color-primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  width: 40px;
+  height: 36px;
+  padding: 0;
+}
+.schedulePage__navArrow:hover {
+  background-color: var(--color-grid-line);
+}
+.schedulePage__periodText {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 5px;
+  color: var(--color-primary-text);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  min-width: 200px;
+  justify-content: center;
+  height: 36px;
+}
+.schedulePage__todayTag {
+  margin-left: 8px;
+  color: var(--color-accent);
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background-color: rgba(33, 150, 243, 0.1);
+  font-weight: 500;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+}
+.schedulePage__masterFilter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.schedulePage__masterSelect {
+  padding: 0 12px;
+  border: 1px solid #D0D0D0;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: white;
+  color: var(--color-primary-text);
+  font-family: 'Inter';
+  min-width: 150px;
+  height: 44px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 36px;
+}
+.schedulePage__masterSelect:hover {
+  border-color: #999;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.schedulePage__masterSelect:focus {
+  outline: none;
+}
+.schedulePage__selectWrapper {
+  position: relative;
+  display: inline-block;
+  min-width: 150px;
+}
+.schedulePage__selectArrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-secondary-text);
+  pointer-events: none;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+.schedulePage__selectWrapper:hover .schedulePage__selectArrow {
+  color: var(--color-primary-text);
+}
+.schedulePage__calendarContainer {
+  flex-grow: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.schedulePage__calendarContainer > * {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.schedulePage__loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 16px;
+  color: var(--color-secondary-text);
+}
+@media (min-width: 768px) {
+  .schedulePage__controls {
+    padding: 12px 20px;
+  }
+  .schedulePage__viewToggle {
+    border-radius: 0;
+    border: none;
+    background-color: transparent;
+  }
+  .schedulePage__viewButton {
+    border-radius: 4px;
+    margin-right: 5px;
+    background-color: var(--color-inactive-button);
+    color: var(--color-primary-text);
+    border: none;
+  }
+  .schedulePage__viewButton:not(:last-child) {
+    border-right: none;
+  }
+  .schedulePage__viewButton_active {
+    background-color: var(--color-accent);
+  }
+  .schedulePage__periodNav {
+    flex: 0 1 auto;
+  }
+  .schedulePage__masterFilter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 767px) {
+  .schedulePage__controls {
+    display: flex; 
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    min-height: auto;
+    padding: 10px 15px;
+  }
+  .schedulePage__viewToggle {
+    width: 100%;
+    height: 44px;
+  }
+  .schedulePage__viewButton {
+    flex: 1;
+    width: auto;
+    height: 44px;
+  }
+  .schedulePage__periodNav {
+    width: 100%;
+    justify-content: space-between;
+    height: 44px;
+  }
+  .schedulePage__periodText {
+    min-width: 150px;
+    font-size: 14px;
+  }
+  .schedulePage__navArrow {
+    width: 44px;
+    height: 36px;
+  }
+  .schedulePage__masterFilter {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .schedulePage__selectWrapper {
+    display: block;
+    width: 100%;
+  }
+  .schedulePage__masterSelect {
+    width: 100%;
+    height: 44px;
+  }
+}
+
+/* Floating button */
+.schedulePage__floatingButton {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+/* Hide floating button on desktop */
+@media (min-width: 769px) {
+  .schedulePage__floatingButton {
+    display: none;
+  }
+}
+
+/* Show floating button only on mobile */
+@media (max-width: 768px) {
+  .schedulePage__floatingButton {
+    display: block;
+  }
+}

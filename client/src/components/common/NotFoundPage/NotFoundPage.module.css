@@ -1,0 +1,24 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: calc(100vh - 64px);
+  padding: 24px;
+  text-align: center;
+  background-color: #f8f9fa;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-primary-text, #212121);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-secondary-text, #757575);
+}

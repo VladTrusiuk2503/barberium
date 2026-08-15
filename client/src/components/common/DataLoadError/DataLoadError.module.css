@@ -1,0 +1,45 @@
+.container {
+  flex: 1;
+  position: relative;
+  min-height: 400px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+  max-width: 420px;
+}
+
+.icon {
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.message {
+  font-size: 15px;
+  color: #666;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.retryButton {
+  margin-top: 8px;
+  min-width: 160px;
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="Barber scans QR to open their day schedule">
+  <rect width="320" height="200" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="24" y="40" width="80" height="80" rx="8" fill="#fff" stroke="#0f172a"/>
+  <rect x="32" y="48" width="20" height="20" fill="#0f172a"/>
+  <rect x="76" y="48" width="20" height="20" fill="#0f172a"/>
+  <rect x="32" y="92" width="20" height="20" fill="#0f172a"/>
+  <rect x="56" y="72" width="16" height="16" fill="#0f172a"/>
+  <text x="120" y="72" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#0f172a">Scan - today schedule</text>
+  <text x="120" y="92" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">No App Store - No password</text>
+  <rect x="120" y="108" width="176" height="48" rx="8" fill="#fff" stroke="#e2e8f0"/>
+  <text x="136" y="130" font-family="system-ui,sans-serif" font-size="10" fill="#334155">9:00 Haircut - Mike</text>
+  <text x="136" y="146" font-family="system-ui,sans-serif" font-size="10" fill="#334155">10:00 Beard - James</text>
+</svg>

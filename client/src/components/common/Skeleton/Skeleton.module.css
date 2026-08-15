@@ -1,0 +1,35 @@
+@keyframes shimmer {
+  0% { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+
+.skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    #eef0f2 0px,
+    #f8f9fa 80px,
+    #eef0f2 160px
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 6px;
+}
+
+.text {
+  height: 14px;
+  border-radius: 4px;
+}
+
+.circle {
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rect {
+  border-radius: 6px;
+}
+
+.rounded {
+  border-radius: 10px;
+}

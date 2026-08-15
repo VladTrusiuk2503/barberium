@@ -1,0 +1,102 @@
+.masterBookingSlot {
+  position: absolute;
+  width: calc(100% - 6px);
+  left: 3px;
+  border-radius: 6px;
+  padding: 6px 9px;
+  overflow: hidden;
+  box-sizing: border-box;
+  cursor: pointer;
+  z-index: 10;
+  transition: box-shadow 0.15s ease, transform 0.12s ease;
+  border-left: 4px solid;
+  font-size: 13px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.masterBookingSlot:active {
+  transform: scale(0.98);
+  z-index: 20;
+}
+
+.masterBookingSlot_hovered {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 15;
+  transform: translateY(-1px);
+}
+
+.masterBookingSlot_highlighted {
+  box-shadow: 0 0 0 2px #fbbf24, 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 20;
+}
+
+.masterBookingSlot__content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  line-height: 1.3;
+}
+
+.masterBookingSlot__clientName {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #0f172a;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.masterBookingSlot__serviceName {
+  font-size: 11px;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Status colours ──────────────────────────────────────── */
+
+.masterBookingSlot.status_pending {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-left-color: #f59e0b;
+}
+
+.masterBookingSlot.status_confirmed {
+  background-color: rgba(33, 150, 243, 0.08);
+  border-left-color: #2196F3;
+}
+
+.masterBookingSlot.status_completed {
+  background-color: rgba(16, 185, 129, 0.08);
+  border-left-color: #10b981;
+}
+
+.masterBookingSlot.status_cancelled {
+  background-color: rgba(239, 68, 68, 0.07);
+  border-left-color: #ef4444;
+  opacity: 0.75;
+}
+
+.masterBookingSlot.status_noshow {
+  background-color: rgba(107, 114, 128, 0.08);
+  border-left-color: #6b7280;
+  opacity: 0.7;
+}
+
+/* ── Compact ─────────────────────────────────────────────── */
+
+.masterBookingSlot.compact {
+  padding: 3px 7px;
+}
+
+.masterBookingSlot.compact .masterBookingSlot__clientName {
+  font-size: 11px;
+}
+
+.masterBookingSlot.compact .masterBookingSlot__serviceName {
+  font-size: 10px;
+}

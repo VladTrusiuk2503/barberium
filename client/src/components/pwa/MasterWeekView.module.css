@@ -1,0 +1,303 @@
+.masterWeekView {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background-color: #f4f6f9;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.masterWeekView__hScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+.masterWeekView__contentWrapper {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  min-width: max(100%, 716px);
+  background-color: white;
+  overflow: hidden;
+}
+
+/* ── Time column ─────────────────────────────────────────── */
+
+.masterWeekView__timeColumn {
+  width: 72px;
+  flex-shrink: 0;
+  border-right: 1px solid #e8eaed;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.masterWeekView__timeColumnHeader {
+  height: 48px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #e8eaed;
+  background-color: #f8fafc;
+}
+
+/* ── Time labels ─────────────────────────────────────────── */
+
+.masterWeekView__timeLabelsWrapper {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.masterWeekView__timeLabels {
+  display: flex;
+  flex-direction: column;
+}
+
+.masterWeekView__timeLabel {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  background-color: white;
+  transition: background-color 0.1s ease;
+}
+
+.masterWeekView__timeSlot_hour      { border-top: 1px solid #d1d5db; }
+.masterWeekView__timeSlot_halfHour  { border-top: 1px dashed #e5e7eb; }
+.masterWeekView__timeSlot_quarterHour { border-top: 1px dotted #eaecef; }
+
+.masterWeekView__timeText {
+  font-size: 11px;
+  line-height: 1;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* ── Grid ────────────────────────────────────────────────── */
+
+.masterWeekView__gridContainer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: white;
+  overflow: hidden;
+}
+
+.masterWeekView__header {
+  display: flex;
+  flex-shrink: 0;
+  height: 48px;
+  border-bottom: 1px solid #e8eaed;
+  background-color: #f8fafc;
+  min-width: 0;
+}
+
+.masterWeekView__dayHeader {
+  flex: 1 0 92px;
+  min-width: 92px;
+  border-right: 1px solid #e8eaed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+  font-size: 12px;
+  position: relative;
+}
+
+.masterWeekView__dayHeader:last-child {
+  border-right: none;
+}
+
+.masterWeekView__dayHeader_current {
+  background-color: #eff6ff;
+}
+
+.masterWeekView__dayHeader_current .masterWeekView__dayDate {
+  color: #2196F3;
+  font-weight: 800;
+}
+
+.masterWeekView__dayHeader_holiday    { background-color: #fff7ed; }
+.masterWeekView__dayHeader_nonWorking { background-color: #f9fafb; opacity: 0.6; }
+
+.masterWeekView__dayName {
+  font-size: 10px;
+  font-weight: 500;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.masterWeekView__dayDate {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.masterWeekView__holidayIcon {
+  margin-left: 3px;
+  font-size: 11px;
+}
+
+/* ── Grid body ───────────────────────────────────────────── */
+
+.masterWeekView__gridBody {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  min-width: 0;
+  background-color: white;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.masterWeekView__currentLine {
+  position: absolute;
+  height: 2px;
+  background-color: #f59e0b;
+  z-index: 20;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+}
+
+.masterWeekView__dayColumn {
+  flex: 1 0 92px;
+  min-width: 92px;
+  border-right: 1px solid #e8eaed;
+  position: relative;
+  background-color: white;
+}
+
+.masterWeekView__dayColumn:last-child  { border-right: none; }
+.masterWeekView__dayColumn_nonWorking  { background-color: #f9fafb; }
+.masterWeekView__dayColumn_holiday     { background-color: #fff7ed; }
+
+.masterWeekView__gridCell {
+  position: relative;
+  border-bottom: 1px solid #f0f2f5;
+  background-color: white;
+  touch-action: manipulation;
+}
+
+.masterWeekView__gridCell_nonWorking { background-color: #f9fafb; }
+.masterWeekView__gridCell_holiday    { background-color: #fff7ed; }
+
+.masterWeekView__holidayText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  color: #f97316;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.masterWeekView__closedText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  color: #9ca3af;
+  white-space: nowrap;
+}
+
+/* ── Booking slot ────────────────────────────────────────── */
+
+.masterWeekView__bookingSlot {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  background-color: #2196F3;
+  color: white;
+  border-radius: 6px;
+  padding: 3px 5px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 15;
+  transition: transform 0.12s ease;
+  touch-action: manipulation;
+}
+
+.masterWeekView__bookingSlot:active {
+  transform: scale(0.97);
+  z-index: 25;
+}
+
+.masterWeekView__bookingSlot_status_pending   { background-color: #f59e0b; }
+.masterWeekView__bookingSlot_status_confirmed { background-color: #2196F3; }
+.masterWeekView__bookingSlot_status_completed { background-color: #10b981; }
+.masterWeekView__bookingSlot_status_cancelled { background-color: #ef4444; }
+.masterWeekView__bookingSlot_status_noshow    { background-color: #6b7280; }
+
+.masterWeekView__bookingTime    { font-size: 9px; font-weight: 500; opacity: 0.88; margin-bottom: 1px; }
+.masterWeekView__bookingClient  { font-size: 10px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.masterWeekView__bookingServices { font-size: 8px; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Empty state ─────────────────────────────────────────── */
+
+.masterWeekView__emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  height: 360px;
+}
+
+.masterWeekView__emptyStateIcon {
+  font-size: 44px;
+  margin-bottom: 12px;
+  opacity: 0.45;
+}
+
+.masterWeekView__emptyState h3 {
+  font-size: 17px;
+  color: #374151;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.masterWeekView__emptyState p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* ── Loading ─────────────────────────────────────────────── */
+
+.masterWeekView__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 360px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+
+.masterWeekView::-webkit-scrollbar { width: 4px; height: 4px; }
+.masterWeekView::-webkit-scrollbar-track { background: transparent; }
+.masterWeekView::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
+.masterWeekView::-webkit-scrollbar-thumb:hover { background: #9ca3af; }

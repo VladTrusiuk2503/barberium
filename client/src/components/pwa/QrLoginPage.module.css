@@ -1,0 +1,447 @@
+:root {
+  --color-accent: #2196f3;
+  --color-accent-hover: #1976d2;
+  --color-accent-light: rgba(33, 150, 243, 0.12);
+  --color-primary-text: #0f1117;
+  --color-secondary-text: #6b7280;
+  --color-background-white: #ffffff;
+  --border-color: #e8eaed;
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.08);
+  --border-radius: 24px;
+  --border-radius-sm: 12px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.container {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #1a237e 0%, #1565c0 50%, #0288d1 100%);
+  padding: calc(20px + var(--safe-top)) 20px calc(20px + var(--safe-bottom));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.cardCompact {
+  max-width: 420px;
+}
+
+.avatarWrap {
+  position: relative;
+  width: 88px;
+  margin: 0 auto 20px;
+}
+
+.masterAvatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 3px solid var(--color-accent-light);
+  box-shadow: 0 4px 16px rgba(33, 150, 243, 0.2);
+  background: #f4f6f9;
+}
+
+.avatarCheck {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-background-white);
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.35);
+}
+
+.statusBadge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.statusBadgeError {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 2px solid rgba(239, 68, 68, 0.2);
+}
+
+.cardTitle {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.cardSubtitle {
+  font-size: 16px;
+  color: var(--color-secondary-text);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cardSubtitle strong {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.installHint {
+  margin-top: 24px;
+  padding: 16px 18px;
+  text-align: center;
+  background: #f4f6f9;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+}
+
+.installLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.installSteps {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-primary-text);
+  line-height: 1.45;
+}
+
+.installButton {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px 24px;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 20px rgba(33, 150, 243, 0.4);
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  animation: installPulse 2s ease-in-out infinite;
+}
+
+.installButton:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.installButton:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.installButton:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  animation: none;
+}
+
+@keyframes installPulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(33, 150, 243, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 28px rgba(33, 150, 243, 0.65);
+  }
+}
+
+.continueLink {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--color-secondary-text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  touch-action: manipulation;
+}
+
+.continueLink:hover {
+  color: var(--color-primary-text);
+}
+
+.iosGuide {
+  margin-top: 24px;
+  padding: 18px 20px;
+  text-align: left;
+  background: #f4f6f9;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+}
+
+.iosGuideTitle {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.iosSteps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.iosSteps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-primary-text);
+}
+
+.iosStepIcon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent-light);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.safariNotice {
+  margin-top: 24px;
+  padding: 16px 18px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: var(--border-radius-sm);
+  text-align: left;
+}
+
+.safariNoticeTitle {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #b45309;
+}
+
+.safariNoticeText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-primary-text);
+}
+
+.loaderText {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-secondary-text);
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--color-accent-light);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+  margin: 0 auto 18px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.devButtons {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.devButton {
+  background: var(--color-secondary-text);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: var(--border-radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+  touch-action: manipulation;
+}
+
+.devButton:hover {
+  background: #4b5563;
+}
+
+.devButton:active {
+  transform: scale(0.98);
+}
+
+.devSmallButton {
+  margin-top: 14px;
+  background: transparent;
+  color: var(--color-secondary-text);
+  border: 1px solid var(--border-color);
+  padding: 8px 14px;
+  border-radius: var(--border-radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.devSmallButton:hover {
+  background: #f4f6f9;
+  color: var(--color-primary-text);
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 32px 22px;
+    border-radius: 20px;
+  }
+
+  .cardTitle {
+    font-size: 22px;
+  }
+
+  .installHint,
+  .iosGuide,
+  .safariNotice {
+    padding: 14px 16px;
+    margin-top: 20px;
+  }
+
+  .installButton {
+    margin-top: 20px;
+    font-size: 16px;
+    padding: 15px 20px;
+  }
+
+  .devButtons {
+    flex-direction: column;
+  }
+
+  .devButton {
+    width: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .container {
+    background: linear-gradient(145deg, #0c1445 0%, #0d3a6e 50%, #0a4f7a 100%);
+  }
+
+  .card {
+    background: rgba(15, 23, 42, 0.95);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .cardTitle {
+    color: #f1f5f9;
+  }
+
+  .cardSubtitle {
+    color: #94a3b8;
+  }
+
+  .installHint {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  .installSteps,
+  .iosSteps li,
+  .safariNoticeText {
+    color: #f1f5f9;
+  }
+
+  .iosGuide {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  .safariNotice {
+    background: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+
+  .safariNoticeTitle {
+    color: #fbbf24;
+  }
+
+  .continueLink {
+    color: #94a3b8;
+  }
+
+  .continueLink:hover {
+    color: #f1f5f9;
+  }
+
+  .loaderText {
+    color: #94a3b8;
+  }
+
+  .devButtons {
+    border-color: #334155;
+  }
+
+  .devSmallButton:hover {
+    background: #1e293b;
+    color: #f1f5f9;
+  }
+}

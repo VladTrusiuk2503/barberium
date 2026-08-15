@@ -1,0 +1,87 @@
+﻿.bookingSlot {
+  position: absolute;
+  width: calc(100% - 4px);
+  left: 2px;
+  border-radius: 4px;
+  padding: 4px 6px;
+  overflow: hidden;
+  box-sizing: border-box;
+  cursor: pointer;
+  z-index: 15;
+  transition: box-shadow 0.1s ease;
+  background-color: #ffffff;
+  border-left: 4px solid;
+  color: var(--color-primary-text, #212121);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.bookingSlot_hovered {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  z-index: 16;
+}
+
+.bookingSlot__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1px;
+  min-height: 0;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.bookingSlot__clientName {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bookingSlot__time {
+  font-size: 11px;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bookingSlot_compact {
+  padding: 2px 5px;
+}
+
+.bookingSlot_compact .bookingSlot__clientName {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.bookingSlot_status_pending {
+  border-left-color: #f59e0b;
+  background-color: rgba(245, 158, 11, 0.12);
+}
+
+.bookingSlot_status_confirmed {
+  border-left-color: #2196F3;
+  background-color: rgba(33, 150, 243, 0.12);
+}
+
+.bookingSlot_status_completed {
+  border-left-color: #4CAF50;
+  background-color: rgba(76, 175, 80, 0.12);
+}
+
+.bookingSlot_status_cancelled {
+  border-left-color: #F44336;
+  background-color: rgba(244, 67, 54, 0.12);
+}
+
+.bookingSlot_status_noshow {
+  border-left-color: #9E9E9E;
+  background-color: rgba(158, 158, 158, 0.12);
+}
+
+.bookingSlot_highlighted {
+  box-shadow: 0 0 0 3px yellow, 0 4px 10px rgba(0, 0, 0, 0.2);
+}

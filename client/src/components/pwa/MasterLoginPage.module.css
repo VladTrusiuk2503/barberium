@@ -1,0 +1,171 @@
+/* MasterLoginPage.module.css */
+
+.pageContainer {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #1a237e 0%, #1565c0 50%, #0288d1 100%);
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.messageCard {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 48px 36px 40px;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), 0 4px 16px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.messageTitle {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 12px;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.messageText {
+  font-size: 16px;
+  color: #64748b;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 16px;
+  display: block;
+  border: 3px solid rgba(33, 150, 243, 0.25);
+}
+
+.primaryButton,
+.secondaryButton {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.primaryButton {
+  background: #2196f3;
+  color: #fff;
+}
+
+.secondaryButton {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pinForm {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pinLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  text-align: left;
+}
+
+.pinInput {
+  min-height: 48px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 22px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+.error {
+  color: #b91c1c;
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+
+.forgetLink {
+  margin-top: 16px;
+  background: none;
+  border: none;
+  color: #64748b;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+@media (max-width: 480px) {
+  .messageCard {
+    padding: 36px 24px 32px;
+    border-radius: 20px;
+  }
+
+  .messageTitle {
+    font-size: 22px;
+  }
+
+  .messageText {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .messageCard {
+    padding: 28px 18px 24px;
+  }
+
+  .messageTitle {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .pageContainer {
+    background: linear-gradient(145deg, #0c1445 0%, #0d3a6e 50%, #0a4f7a 100%);
+  }
+
+  .messageCard {
+    background: rgba(15, 23, 42, 0.95);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .messageTitle {
+    color: #f1f5f9;
+  }
+
+  .messageText {
+    color: #94a3b8;
+  }
+}

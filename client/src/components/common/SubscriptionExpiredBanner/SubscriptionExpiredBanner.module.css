@@ -1,0 +1,72 @@
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 1.1rem;
+  background: #fff7ed;
+  border-bottom: 1px solid #fed7aa;
+  color: #9a3412;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.message {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.cta {
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.85rem;
+  background: #1a1a2e;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cta:hover {
+  background: #18182a;
+}
+
+.dismiss {
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.65rem;
+  background: transparent;
+  color: #9a3412;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  background: rgba(154, 52, 18, 0.08);
+}
+
+@media (max-width: 640px) {
+  .banner {
+    padding: 0.65rem 0.85rem;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .cta,
+  .dismiss {
+    flex: 1;
+  }
+}

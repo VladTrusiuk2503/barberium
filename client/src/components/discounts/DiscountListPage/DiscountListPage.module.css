@@ -1,0 +1,415 @@
+﻿.discountsPage {
+  min-height: 100vh;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.discountsPage__listContainer {
+  flex: 1;
+  position: relative;
+  min-height: 500px;
+}
+
+/* Loading container */
+.discountsPage__loadingContainer {
+  flex: 1;
+  position: relative;
+  min-height: 500px;
+  width: 100%;
+}
+
+/* Tabs */
+.discountsPage__tabs {
+  display: flex;
+  border: 1px solid #F8F8F8;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 44px;
+  gap: 4px;
+  margin: 16px 20px;
+  width: fit-content;
+}
+
+.discountsPage__tabButton {
+  background-color: #E0E0E0;
+  color: #757575 !important;
+  border: none;
+  border-radius: 4px;
+  width: 100px;
+  height: 44px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  font-family: 'Inter';
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+  line-height: 1;
+  letter-spacing: 2%;
+}
+
+.discountsPage__tabButton_active {
+  background-color: #2196F3;
+  color: white !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  font-weight: 500;
+}
+
+/* Empty state */
+.discountsPage__emptyState {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+}
+
+.discountsPage__emptyStateContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  padding: 20px;
+  transform: translateY(-20px);
+}
+
+.discountsPage__emptyStateIcon {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.discountsPage__emptyStateText {
+  font-size: 18px;
+  color: #666;
+  margin: 0;
+  font-weight: 500;
+}
+
+.discountsPage__emptyStateButton {
+  min-width: 240px;
+}
+
+/* Mobile list */
+.discountsPage__mobileList {
+  display: block;
+  padding: 0 16px;
+}
+
+.discountsPage__mobileItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #eaeaea;
+  cursor: pointer;
+  gap: 16px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.discountsPage__mobileItem:hover {
+  background-color: #f9f9f9;
+}
+
+.discountsPage__mobileDetails {
+  flex: 1;
+  min-width: 0;
+}
+
+.discountsPage__mobileName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #212121;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.discountsPage__nameText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.discountsPage__mobileName .discountsPage__nameText {
+  flex: 1;
+}
+
+.discountsPage__mobileTerm {
+  font-size: 13px;
+  color: #666;
+}
+
+.discountsPage__mobileStats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.discountsPage__mobileUsed {
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.discountsPage__mobileArrow {
+  color: #999;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Desktop table */
+.discountsPage__table {
+  display: none;
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #eaeaea;
+}
+
+.discountsPage__tableHeader {
+  display: grid;
+  grid-template-columns: minmax(250px, 2fr) minmax(180px, 1.5fr) 50px;
+  gap: 16px;
+  padding: 16px 20px;
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #eaeaea;
+  font-weight: 600;
+  color: #666;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  align-items: center;
+}
+
+.discountsPage__tableRow {
+  display: grid;
+  grid-template-columns: minmax(250px, 2fr) minmax(180px, 1.5fr) 50px;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  align-items: center;
+  min-height: 72px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.discountsPage__tableRow:hover {
+  background-color: #f9f9f9;
+}
+
+.discountsPage__tableRow:last-child {
+  border-bottom: none;
+}
+
+.discountsPage__tableCell_name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #212121;
+  line-height: 1.4;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.discountsPage__tableCell_name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.discountsPage__tableCell {
+  font-size: 14px;
+  color: #212121;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discountsPage__tableCell_actions {
+  text-align: center;
+  color: #999;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.discountsPage__arrowIcon {
+  display: inline-block;
+}
+
+.discountsPage__copyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #9e9e9e;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.discountsPage__copyButton:hover {
+  color: #2196f3;
+  background-color: #e3f2fd;
+}
+
+.discountsPage__copyButton_copied {
+  color: #4caf50;
+}
+
+.discountsPage__copyButton_copied:hover {
+  color: #4caf50;
+  background-color: #e8f5e9;
+}
+
+.discountsPage__copyButton svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Floating button */
+.discountsPage__floatingButton {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+/* Hide floating button on desktop */
+@media (min-width: 769px) {
+  .discountsPage__floatingButton {
+    display: none;
+  }
+}
+
+/* Show floating button only on mobile */
+@media (max-width: 768px) {
+  .discountsPage__floatingButton {
+    display: block;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Media queries */
+@media (min-width: 768px) {
+  .discountsPage__listContainer {
+    padding: 20px;
+  }
+
+  .discountsPage__mobileList {
+    display: none;
+  }
+
+  .discountsPage__table {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .discountsPage__tableHeader,
+  .discountsPage__tableRow {
+    grid-template-columns: minmax(200px, 2fr) minmax(160px, 1.5fr) 40px;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .discountsPage__mobileList {
+    display: block;
+  }
+
+  .discountsPage__table {
+    display: none;
+  }
+
+  .discountsPage__tabs {
+    margin: 12px 16px;
+    height: 40px;
+    width: fit-content;
+  }
+
+  .discountsPage__tabButton {
+    width: 100px;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .discountsPage__listContainer {
+    padding: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .discountsPage__mobileList {
+    padding: 0 12px;
+  }
+
+  .discountsPage__tabs {
+    margin: 10px 12px;
+    height: 36px;
+    width: fit-content;
+  }
+
+  .discountsPage__tabButton {
+    width: 90px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .discountsPage__mobileItem {
+    padding: 12px 0;
+  }
+
+  .discountsPage__mobileName {
+    font-size: 15px;
+    flex-wrap: wrap;
+  }
+
+  .discountsPage__mobileUsed {
+    font-size: 13px;
+  }
+
+  .discountsPage__emptyStateButton {
+    min-width: 200px;
+  }
+}

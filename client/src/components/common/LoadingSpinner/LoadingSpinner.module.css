@@ -1,0 +1,115 @@
+﻿.spinnerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.centerInContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+}
+
+.fullScreenOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(248, 249, 250, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+.spinnerWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  border-radius: 50%;
+  border: 3px solid rgba(33, 150, 243, 0.15);
+  border-top-color: #2196f3;
+  animation: spin 0.85s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.spinnerRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-bottom-color: rgba(33, 150, 243, 0.35);
+  animation: spinReverse 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.small .spinnerWrapper {
+  width: 32px;
+  height: 32px;
+}
+
+.small .spinner {
+  width: 32px;
+  height: 32px;
+}
+
+.small .spinnerRing {
+  width: 24px;
+  height: 24px;
+}
+
+.medium .spinnerWrapper {
+  width: 48px;
+  height: 48px;
+}
+
+.medium .spinner {
+  width: 48px;
+  height: 48px;
+}
+
+.medium .spinnerRing {
+  width: 36px;
+  height: 36px;
+}
+
+.large .spinnerWrapper {
+  width: 64px;
+  height: 64px;
+}
+
+.large .spinner {
+  width: 64px;
+  height: 64px;
+}
+
+.large .spinnerRing {
+  width: 48px;
+  height: 48px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .fullScreenOverlay {
+    background-color: rgba(15, 17, 23, 0.92);
+  }
+
+  .spinner {
+    border-color: rgba(33, 150, 243, 0.2);
+    border-top-color: #42a5f5;
+  }
+
+  .spinnerRing {
+    border-bottom-color: rgba(66, 165, 245, 0.4);
+  }
+}

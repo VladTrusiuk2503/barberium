@@ -1,0 +1,292 @@
+.masterDayView {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background-color: white;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.masterDayView__contentWrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background-color: white;
+}
+
+/* ── Time column ─────────────────────────────────────────── */
+
+.masterDayView__timeColumn {
+  width: 72px;
+  flex-shrink: 0;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e8eaed;
+  min-height: 0;
+}
+
+.masterDayView__timeLabelsWrapper {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.masterDayView__timeLabels {
+  display: flex;
+  flex-direction: column;
+}
+
+.masterDayView__timeLabel {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  background-color: white;
+}
+
+.masterDayView__timeLabel_nonWorking {
+  background-color: #f9fafb;
+  opacity: 0.55;
+}
+
+.masterDayView__timeSlot_hour {
+  border-top: 1px solid #d1d5db;
+}
+
+.masterDayView__timeSlot_halfHour {
+  border-top: 1px dashed #e5e7eb;
+}
+
+.masterDayView__timeText {
+  font-size: 11px;
+  line-height: 1;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.masterDayView__timeText_nonWorking {
+  color: #9ca3af;
+}
+
+/* ── Grid ────────────────────────────────────────────────── */
+
+.masterDayView__gridContainer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.masterDayView__gridBody {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.masterDayView__masterColumn {
+  position: relative;
+  background-color: white;
+}
+
+.masterDayView__gridCell {
+  flex-shrink: 0;
+  position: relative;
+  border-bottom: 1px solid #f0f2f5;
+  background-color: white;
+}
+
+.masterDayView__gridCell_nonWorking {
+  background-color: #f9fafb;
+}
+
+/* ── Current time ────────────────────────────────────────── */
+
+.masterDayView__currentLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #f59e0b;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.masterDayView__currentLine::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #f59e0b;
+  border-radius: 50%;
+}
+
+/* ── Booking slot ────────────────────────────────────────── */
+
+.masterDayView__blockSlot {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  border: 1px dashed #94a3b8;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f1f5f9,
+    #f1f5f9 6px,
+    #e2e8f0 6px,
+    #e2e8f0 12px
+  );
+  color: #334155;
+  border-radius: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 12;
+  touch-action: manipulation;
+  text-align: left;
+  font: inherit;
+}
+
+.masterDayView__bookingSlot {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  background-color: #2196F3;
+  color: white;
+  border-radius: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 15;
+  touch-action: manipulation;
+}
+
+.masterDayView__bookingSlot_status_pending   { background-color: #f59e0b; }
+.masterDayView__bookingSlot_status_confirmed { background-color: #2196F3; }
+.masterDayView__bookingSlot_status_completed { background-color: #10b981; }
+.masterDayView__bookingSlot_status_cancelled { background-color: #ef4444; }
+.masterDayView__bookingSlot_status_noshow    { background-color: #6b7280; }
+
+.masterDayView__bookingTime {
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.88;
+  margin-bottom: 1px;
+}
+
+.masterDayView__bookingClient {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.masterDayView__bookingServices {
+  font-size: 9px;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Empty / holiday / day off ───────────────────────────── */
+
+.masterDayView__statePanel,
+.masterDayView__stateMessage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 24px;
+  background: linear-gradient(160deg, #fff7ed 0%, #ffedd5 100%);
+}
+
+.masterDayView__statePanel_off,
+.masterDayView__stateMessage {
+  background: linear-gradient(160deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.masterDayView__stateIcon {
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.masterDayView__stateTitle {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.masterDayView__stateSubtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.45;
+}
+
+.masterDayView__stateMessage {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+  .masterDayView,
+  .masterDayView__contentWrapper,
+  .masterDayView__timeColumn,
+  .masterDayView__timeLabel,
+  .masterDayView__masterColumn,
+  .masterDayView__gridCell {
+    background-color: #1f2937;
+  }
+
+  .masterDayView__timeColumn {
+    border-right-color: #374151;
+  }
+
+  .masterDayView__timeText {
+    color: #9ca3af;
+  }
+
+  .masterDayView__gridCell {
+    border-bottom-color: #374151;
+  }
+
+  .masterDayView__gridCell_nonWorking,
+  .masterDayView__timeLabel_nonWorking {
+    background-color: #111827;
+  }
+
+  .masterDayView__statePanel {
+    background: linear-gradient(160deg, #422006 0%, #1f2937 100%);
+  }
+
+  .masterDayView__statePanel_off,
+  .masterDayView__stateMessage {
+    background: linear-gradient(160deg, #111827 0%, #1f2937 100%);
+  }
+
+  .masterDayView__stateTitle {
+    color: #f9fafb;
+  }
+
+  .masterDayView__stateSubtitle,
+  .masterDayView__stateMessage {
+    color: #9ca3af;
+  }
+}

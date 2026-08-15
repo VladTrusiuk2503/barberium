@@ -1,0 +1,445 @@
+﻿.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal__content {
+  background: white;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 560px;
+  max-height: 90vh;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  animation: slideIn 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Додати - ховаємо вихід за межі */
+}
+.modal__scrollContent {
+  overflow-y: auto;
+  padding: 32px;
+  flex: 1;
+}
+@keyframes slideIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Header with status on same row */
+.modal__headerWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.modal__headerLeft {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal__header {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal__close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #9e9e9e;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+.modal__close:hover {
+  background-color: #e0e0e0;
+  color: #000000;
+}
+
+/* Status Badge */
+.modal__statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 40px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.modal__statusBadge--pending {
+  background-color: #FFF3E0;
+  color: #E65100;
+  border: 1px solid #FFB74D;
+}
+
+.modal__statusBadge--confirmed {
+  background-color: #E3F2FD;
+  color: #1565C0;
+  border: 1px solid #64B5F6;
+}
+
+.modal__statusBadge--completed {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+  border: 1px solid #81C784;
+}
+
+.modal__statusBadge--cancelled {
+  background-color: #FFEBEE;
+  color: #C62828;
+  border: 1px solid #EF5350;
+}
+
+.modal__statusBadge--noshow {
+  background: repeating-linear-gradient(
+    45deg,
+    #f5f5f5,
+    #f5f5f5 10px,
+    #e8e8e8 10px,
+    #e8e8e8 20px
+  );
+  color: #9e9e9e;
+  border: 1px solid #d0d0d0;
+  text-shadow: none;
+  font-weight: 600;
+}
+
+/* Status messages section */
+.modal__statusMessages {
+  margin-bottom: 24px;
+}
+
+.modal__statusMessage {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background-color: #F5F5F5;
+  border-radius: 12px;
+  color: #616161;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal__statusIcon {
+  font-size: 18px;
+}
+
+/* Booking Info Card */
+.modal__bookingInfo {
+  background-color: #F8F9FA;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid #e9ecef;
+  margin-bottom: 24px;
+}
+
+.modal__subHeader {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  position: relative;
+}
+
+.modal__infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  font-size: 14px;
+  border-bottom: 1px dashed #e9ecef;
+}
+
+.modal__infoRow:last-child {
+  border-bottom: none;
+}
+
+.modal__infoLabel {
+  color: #6c757d;
+  font-weight: 500;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.modal__infoValue {
+  color: #1a1a1a;
+  font-weight: 500;
+  text-align: right;
+}
+
+.modal__infoLink {
+  color: #2196F3;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.modal__infoLink:hover {
+  color: #1976D2;
+  text-decoration: underline;
+}
+
+.modal__servicesDetails {
+  margin-top: 16px;
+  background-color: white;
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid #e9ecef;
+}
+
+.modal__servicesDetails strong {
+  display: block;
+  margin-bottom: 12px;
+  color: #495057;
+  font-size: 14px;
+}
+
+.modal__serviceDetail {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  margin-left: 8px;
+  color: #6c757d;
+  font-size: 13px;
+  border-bottom: 1px dashed #e9ecef;
+}
+
+.modal__serviceDetail:last-child {
+  border-bottom: none;
+}
+
+.modal__serviceDetail span:last-child {
+  color: #2196F3;
+  font-weight: 500;
+}
+
+/* Promo Badge */
+.modal__promoBadge {
+  background-color: #E3F2FD;
+  color: #1565C0;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #90CAF9;
+}
+
+.modal__warningBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background-color: #FFF3E0;
+  color: #E65100;
+  border-radius: 40px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid #FFB74D;
+}
+
+/* Action Buttons - всі однакового розміру */
+.modal__actionButton {
+  min-width: 120px;
+  padding: 10px 16px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  border-radius: 10px !important;
+  text-align: center;
+  justify-content: center;
+}
+
+/* No Show button style - світліший сірий */
+.modal__buttonNoShow {
+  background: repeating-linear-gradient(
+    45deg,
+    #f9f9f9,
+    #f9f9f9 10px,
+    #f0f0f0 10px,
+    #f0f0f0 20px
+  ) !important;
+  border: 1px solid #d9d9d9 !important;
+}
+
+.modal__buttonNoShow:hover:not(:disabled) {
+  border-color: #999 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+  transform: translateY(-1px);
+}
+
+/* Actions */
+.modal__actions {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal__actionsGroup {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal__actionsGroup .modal__actionButton {
+  flex: 1;
+}
+
+.modal__actionsRow {
+  display: flex;
+  gap: 12px;
+}
+
+.modal__actionsRow .modal__actionButton {
+  flex: 1;
+}
+
+/* Utility Classes */
+.totalDuration {
+  color: #2196F3;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.totalPrice {
+  color: #2196F3;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.warning {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+/* Scrollbar */
+.modal__content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal__content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.modal__content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.modal__content::-webkit-scrollbar-thumb:hover {
+  background: #2196F3;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .modal__content {
+    padding: 24px 20px;
+    width: 95%;
+    border-radius: 20px;
+  }
+
+  .modal__headerWrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .modal__headerLeft {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .modal__header {
+    font-size: 20px;
+  }
+
+  .modal__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    margin-top: 0;
+  }
+
+  .modal__actionsGroup {
+    flex-direction: column;
+  }
+
+  .modal__actionsRow {
+    flex-direction: column;
+  }
+  
+  .modal__actionsRow .modal__actionButton {
+    width: 100%;
+  }
+
+  .modal__infoRow {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .modal__infoValue {
+    text-align: left;
+    width: 100%;
+  }
+}
+.modal__durationNote {
+  margin-top: -10px;
+  margin-bottom: 8px;
+  padding: 4px 0 0 0;
+}
+
+.modal__durationNoteText {
+  font-size: 11px;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.2;
+  padding-left: 4px;
+}

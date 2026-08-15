@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Default logo">
+  <rect width="120" height="120" rx="16" fill="#f3f4f6"/>
+  <defs>
+    <clipPath id="photo-frame">
+      <rect x="28" y="36" width="64" height="48" rx="8"/>
+    </clipPath>
+  </defs>
+  <rect x="28" y="36" width="64" height="48" rx="8" fill="#d1d5db"/>
+  <g clip-path="url(#photo-frame)">
+    <circle cx="48" cy="52" r="8" fill="#9ca3af"/>
+    <path d="M36 80 L48 62 L62 72 L76 58 L84 80 Z" fill="#6b7280"/>
+  </g>
+</svg>

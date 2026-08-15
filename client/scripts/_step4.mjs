@@ -1,0 +1,10 @@
+import fs from 'fs';
+const t = fs.readFileSync('d:/BarberSaaSProject/client/public/instruction/index.html', 'utf8');
+const tag = '<script type="__bundler/template">';
+const s = t.indexOf(tag) + tag.length;
+const e = t.indexOf('</script>', s);
+const tpl = JSON.parse(t.slice(s, e));
+const i = tpl.indexOf('Set working hours');
+const a = tpl.lastIndexOf('<div class="step-row">', i);
+const b = tpl.indexOf('<div class="step-row">', i + 1);
+console.log('BLOCK:\n', JSON.stringify(tpl.slice(a, b)));

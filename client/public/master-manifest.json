@@ -1,0 +1,66 @@
+{
+  "name": "Barberium — Barber app",
+  "short_name": "Barberium",
+  "description": "Schedule and appointments for barbers",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png?v=7",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png?v=7",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web-app-manifest-192x192.png?v=7",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png?v=7",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/master/",
+  "start_url": "/master/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff",
+  "orientation": "portrait",
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "description": "Open today's board",
+      "url": "/master/dashboard",
+      "icons": [
+        {
+          "src": "/web-app-manifest-192x192.png?v=7",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "My schedule",
+      "short_name": "Schedule",
+      "description": "Open calendar",
+      "url": "/master/schedule",
+      "icons": [
+        {
+          "src": "/web-app-manifest-192x192.png?v=7",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+User-agent: *
+Allow: /
+
+Disallow: /login
+Disallow: /onboarding
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /email-preferences
+Disallow: /schedule
+Disallow: /settings
+Disallow: /finance
+Disallow: /clients
+Disallow: /masters
+Disallow: /services
+Disallow: /locations
+Disallow: /reports
+Disallow: /discounts
+Disallow: /notifications
+Disallow: /superadmin
+Disallow: /holidays
+Disallow: /stripe-settings
+Disallow: /export
+Disallow: /embed-widget
+Disallow: /masters-qr
+Disallow: /master
+Disallow: /app.html
+Disallow: /api/
+Disallow: /online-booking/
+Disallow: /booking-widget/
+Disallow: /qr-login/
+Disallow: /demo/
+
+Sitemap: https://barberium.app/sitemap.xml

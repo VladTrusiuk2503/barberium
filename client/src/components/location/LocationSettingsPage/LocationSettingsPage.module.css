@@ -1,0 +1,412 @@
+﻿/* LocationSettingsPage.module.css */
+
+.pageContainer {
+  min-height: 100vh;
+  background-color: #F8F8F8;
+}
+
+.content {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Card/Section styling - matching MasterFormPage service items */
+.settingsGroup {
+  padding: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #F0F0F0;
+}
+
+.groupTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 20px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #F0F0F0;
+}
+
+/* Form styling */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Button styling - matching MasterFormPage primary button */
+.saveButton {
+  margin-top: 8px;
+  align-self: flex-start;
+  min-width: 180px;
+  background-color: #2196F3;
+  border: none;
+  padding: 12px 24px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.saveButton:hover:not(:disabled) {
+  background-color: #1976D2;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.saveButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+
+.bufferTimeLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #212121;
+  font-size: 14px;
+}
+
+.bufferTimeHint {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #666;
+  margin-top: 2px;
+}
+
+.bufferTimeInfo {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background-color: white;
+  border-radius: 8px;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.5;
+  border: 1px solid #E0E0E0;
+}
+
+.bufferTimeInfo small {
+  display: block;
+}
+
+/* Input styling - matching MasterFormPage */
+.bufferTimeContainer input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.bufferTimeContainer input[type="number"]:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.bufferTimeContainer input[type="number"]:hover {
+  border-color: #BDBDBD;
+}
+
+/* Loading container - matching MasterFormPage loading */
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  font-size: 16px;
+  color: #666;
+  background-color: white;
+  border-radius: 12px;
+  margin: 24px 20px;
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #F0F0F0;
+}
+
+/* Error container - matching MasterFormPage error */
+.errorContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  background-color: white;
+  border-radius: 12px;
+  margin: 24px 20px;
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #F0F0F0;
+}
+
+.errorContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+  max-width: 400px;
+}
+
+.errorTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #F44336;
+  margin: 0;
+}
+
+.errorText {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.errorButton {
+  min-width: 180px;
+  background-color: #2196F3;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.errorButton:hover {
+  background-color: #1976D2;
+}
+
+/* No location container - matching MasterFormPage */
+.noLocationContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  background-color: white;
+  border-radius: 12px;
+  margin: 24px 20px;
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #F0F0F0;
+}
+
+.noLocationContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+  max-width: 400px;
+}
+
+.noLocationIcon {
+  color: #BDBDBD;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+.noLocationTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #212121;
+  margin: 0;
+}
+
+.noLocationText {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.noLocationButton {
+  min-width: 180px;
+  background-color: #2196F3;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.noLocationButton:hover {
+  background-color: #1976D2;
+}
+
+.successMessage {
+  margin: 0;
+  font-size: 14px;
+  color: #2E7D32;
+}
+
+.inlineError {
+  margin: 0;
+  font-size: 14px;
+  color: #F44336;
+}
+
+/* Error message banner */
+.errorMessage {
+  background-color: #FFEBEE;
+  color: #F44336;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  border: 1px solid #FFCDD2;
+}
+
+.errorMessage button {
+  background: white;
+  border: 1px solid #FFCDD2;
+  color: #F44336;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.errorMessage button:hover {
+  background: #FFEBEE;
+  border-color: #F44336;
+}
+
+/* Separator - hidden as in MasterFormPage */
+.separator {
+  display: none;
+}
+
+/* Responsive Design - matching MasterFormPage */
+@media (max-width: 767px) {
+  .content {
+    padding: 16px;
+    gap: 20px;
+  }
+  
+  .settingsGroup {
+    padding: 16px;
+  }
+  
+  .groupTitle {
+    font-size: 15px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+  }
+  
+  .loadingContainer,
+  .errorContainer,
+  .noLocationContainer {
+    margin: 16px;
+    padding: 32px 20px;
+    min-height: 400px;
+  }
+  
+  .errorTitle,
+  .noLocationTitle {
+    font-size: 16px;
+  }
+  
+  .errorText,
+  .noLocationText {
+    font-size: 13px;
+  }
+  
+  .errorMessage {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    text-align: center;
+  }
+  
+  .errorMessage button {
+    width: 100%;
+  }
+  
+  .saveButton {
+    width: 100%;
+    align-self: stretch;
+  }
+  
+  .bufferTimeContainer {
+    padding: 12px;
+  }
+  
+  .bufferTimeInfo {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .content {
+    max-width: 700px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .content {
+    max-width: 800px;
+  }
+}
+
+/* Form field spacing improvements */
+.form > div {
+  margin-bottom: 0;
+}
+
+/* TimeZoneSelector styling to match input fields */
+:global(.timezone-selector) {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: white;
+  transition: all 0.2s;
+}
+
+:global(.timezone-selector):focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+/* LogoUploader styling to match avatar section */
+:global(.logo-uploader) {
+  margin-bottom: 20px;
+  padding: 16px;
+  background-color: #F8F8F8;
+  border-radius: 8px;
+  text-align: center;
+}

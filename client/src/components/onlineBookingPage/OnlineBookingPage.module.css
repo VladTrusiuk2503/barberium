@@ -1,0 +1,1298 @@
+/* ─── Design Tokens (light theme) ──────────────────────────────────── */
+.pageContainer {
+  --bg:            #FAFAF8;
+  --surface:       #FFFFFF;
+  --surface-2:     #F5F4F0;
+  --border:        #E6E3DE;
+  --border-strong: #D4D0C8;
+  --text:          #1A1A18;
+  --text-muted:    #6E6B66;
+  --on-accent:     #FFFFFF;
+  --accent:        #1A1A2E;
+  --accent-hover:  #18182A;
+  --accent-light:  rgba(26, 26, 46, 0.14);
+  --success:       #527862;
+  --success-light: rgba(82, 120, 98, 0.12);
+  --warning:       #B8804A;
+  --warning-light: rgba(184, 128, 74, 0.12);
+  --error:         #AA4848;
+  --error-light:   rgba(170, 72, 72, 0.08);
+  --shadow-sm:     0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-md:     0 4px 18px rgba(0, 0, 0, 0.08);
+  --shadow-lg:     0 12px 40px rgba(0, 0, 0, 0.12);
+  --r-sm:          6px;
+  --r-md:          10px;
+  --r-lg:          14px;
+  --r-xl:          20px;
+  --font:          'DM Sans', system-ui, sans-serif;
+  --font-display:  'Playfair Display', Georgia, serif;
+  --ease:          0.18s ease;
+
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  color: var(--text);
+}
+
+.widgetContainer {
+  min-height: auto;
+  height: auto;
+  overflow: auto;
+  background: var(--surface);
+}
+
+.widgetContainer .content {
+  padding: 12px 14px 20px;
+  max-width: 100%;
+}
+
+.widgetStepsContainer {
+  padding: 8px 14px 10px;
+}
+
+.widgetContainer .stepTitle {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.widgetContainer .stepContainer {
+  gap: 12px;
+}
+
+.loadingContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ─── Content ───────────────────────────────────────────────────────── */
+.content {
+  flex: 1;
+  padding: 28px 20px 48px;
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ─── Progress bar ──────────────────────────────────────────────────── */
+.stepsContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 14px 20px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.progressTrack {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progressFill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-light) 0%,
+    var(--accent) 55%,
+    var(--accent-hover) 100%
+  );
+  transition: width 0.35s ease;
+  overflow: hidden;
+}
+
+.progressFill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 65%
+  );
+  background-size: 200% 100%;
+  animation: progressShine 2.4s ease-in-out infinite;
+}
+
+@keyframes progressShine {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* ─── Step Container ────────────────────────────────────────────────── */
+.stepContainer {
+  animation: fadeSlideUp 0.24s ease both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 20px;
+  letter-spacing: -0.2px;
+}
+
+/* ─── Skeleton Shimmer ──────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+
+.skeletonShimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0px,
+    var(--border-strong) 80px,
+    var(--surface-2) 160px
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: var(--r-sm);
+}
+
+.skeletonAvatar {
+  composes: skeletonShimmer;
+  width: 68px;
+  height: 68px;
+  border-radius: var(--r-md);
+  flex-shrink: 0;
+}
+
+.skeletonSlot {
+  composes: skeletonShimmer;
+  height: 42px;
+  border-radius: var(--r-sm);
+}
+
+.skeletonCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeletonBarberCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* ─── Locations ─────────────────────────────────────────────────────── */
+.locationsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.locationCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all var(--ease);
+}
+
+.locationCard:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-md);
+}
+
+.locationCard.locationCardSelected,
+.locationCard.locationCardSelected:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.locationLogo {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-md);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.locationInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.locationName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 3px;
+}
+
+.locationAddress {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Services ──────────────────────────────────────────────────────── */
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.serviceCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px;
+  cursor: pointer;
+  transition: all var(--ease);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+.serviceCard:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.serviceCard.serviceCardSelected,
+.serviceCard.serviceCardSelected:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  box-shadow: 0 0 0 1px var(--accent);
+  transform: none;
+}
+
+.serviceCardSelected::after {
+  content: "✓";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 22px;
+  text-align: center;
+}
+
+.serviceCardWithDiscount {
+  /* visual handled by badge */
+}
+
+.promoCodeSection {
+  max-width: 360px;
+}
+
+.promoCodeHint {
+  margin: 8px 0 0;
+  min-height: 1.25em;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.summaryPriceLoading {
+  opacity: 0.55;
+  transition: opacity var(--ease);
+}
+
+.serviceCardHeader {
+  flex: 1;
+}
+
+.serviceName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 5px;
+  padding-right: 28px;
+}
+
+.serviceDescription {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.serviceDiscountBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  background: var(--warning-light);
+  color: var(--warning);
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(184, 128, 74, 0.22);
+}
+
+.serviceCardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+}
+
+.serviceDuration {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.servicePrice {
+  display: none;
+}
+
+/* ─── Barbers ───────────────────────────────────────────────────────── */
+.barbersList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.barberCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all var(--ease);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.barberCard:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-md);
+  transform: translateX(2px);
+}
+
+.barberCard.barberCardSelected,
+.barberCard.barberCardSelected:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  box-shadow: 0 0 0 1px var(--accent);
+  transform: none;
+}
+
+.barberAvatar {
+  width: 88px;
+  height: 88px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--surface-2);
+}
+
+.barberAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.barberInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.barberHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.barberName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.barberHeaderRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.barberPromoBadge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--success);
+  background: var(--success-light);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(82, 120, 98, 0.25);
+}
+
+.barberPriceContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.barberOriginalPrice {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.barberPrice {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.barberDiscount {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--warning);
+  font-weight: 500;
+}
+
+/* ─── Calendar ──────────────────────────────────────────────────────── */
+.calendarContainer {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.calendarNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendarNavButton {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-size: 17px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--ease);
+  flex-shrink: 0;
+  color: var(--text-muted);
+  line-height: 1;
+  font-family: 'Inter', sans-serif;
+}
+
+.calendarNavButton:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.calendarNavButton:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.calendarNavLeft,
+.calendarNavRight {
+  /* spacing via flex gap */
+}
+
+.calendarScroll {
+  flex: 1;
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.calendarScroll::-webkit-scrollbar { height: 3px; }
+.calendarScroll::-webkit-scrollbar-track { background: transparent; }
+.calendarScroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+
+.calendarDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  flex-shrink: 0;
+  padding: 10px 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: all var(--ease);
+  position: relative;
+  gap: 2px;
+}
+
+.calendarDay:hover:not(.calendarDayUnavailable) {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.calendarDayToday {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.calendarDayToday::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.calendarDaySelected {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.calendarDaySelected .calendarWeekday,
+.calendarDaySelected .calendarDate,
+.calendarDaySelected .calendarMonth {
+  color: var(--on-accent) !important;
+}
+
+.calendarDaySelected.calendarDayToday::after {
+  display: none;
+}
+
+.calendarDayUnavailable {
+  background: transparent;
+  border-color: var(--border);
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.calendarDayLoading {
+  animation: calPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes calPulse {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 0.85; }
+}
+
+.calendarWeekday {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+.calendarDate {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.calendarMonth {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.calendarLoadingSpinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.checkingDatesMessage {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* ─── Time Slots ────────────────────────────────────────────────────── */
+.slotsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.slotButton {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 11px 6px;
+  border-radius: var(--r-sm);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--ease);
+  font-family: 'Inter', sans-serif;
+}
+
+.slotButton:hover:not(:disabled) {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.slotButton.slotButtonSelected,
+.slotButton.slotButtonSelected:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 500;
+}
+
+.slotButtonPast {
+  opacity: 0.22;
+  cursor: not-allowed;
+  background: transparent;
+  text-decoration: line-through;
+}
+
+/* ─── Forms ─────────────────────────────────────────────────────────── */
+.formContainer {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.bookingSummary {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  border: 1px solid var(--border);
+}
+
+.bookingSummary h3 {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+}
+
+.summaryGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.summaryItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.summaryItem span:first-child {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.summaryItem span:last-child {
+  color: var(--text);
+  font-weight: 500;
+  text-align: right;
+}
+
+.summaryTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-strong);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.summaryTotal strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ─── Payment Method ────────────────────────────────────────────────── */
+.paymentMethodCard {
+  background: var(--accent-light);
+  border: 1px solid rgba(26, 26, 46, 0.35);
+  border-radius: var(--r-lg);
+  padding: 18px;
+}
+
+.paymentMethodHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.paymentMethodRadio {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.paymentMethodInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.paymentMethodName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.paymentMethodDescription {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.paymentMethodDetails {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 13px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.depositInfo,
+.totalInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.depositInfo strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.totalInfo strong {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.depositHint {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* ─── Payment Form ──────────────────────────────────────────────────── */
+.paymentForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.paymentAmount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 15px;
+  background: var(--accent-light);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  color: var(--text-muted);
+  border: 1px solid rgba(26, 26, 46, 0.22);
+}
+
+.paymentAmount strong {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.paymentFullAmount {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 15px;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  font-size: 13px;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.paymentFullAmount strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.paymentNote {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.paymentError {
+  background: var(--error-light);
+  color: var(--error);
+  border: 1px solid rgba(170, 72, 72, 0.28);
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+}
+
+.paymentActions {
+  display: flex;
+  gap: 10px;
+}
+
+.paymentActions button {
+  flex: 1;
+}
+
+/* ─── Loading Info ──────────────────────────────────────────────────── */
+.loadingInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  background: var(--surface);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+/* ─── Error Message ─────────────────────────────────────────────────── */
+.errorMessage {
+  background: var(--error-light);
+  color: var(--error);
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(170, 72, 72, 0.2);
+  border-left: 3px solid var(--error);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  position: relative;
+}
+
+.errorMessage button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--error);
+  cursor: pointer;
+  opacity: 0.6;
+  line-height: 1;
+}
+
+.errorMessage button:hover {
+  opacity: 1;
+}
+
+/* ─── Empty State ───────────────────────────────────────────────────── */
+.emptyState {
+  text-align: center;
+  padding: 44px 24px;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.emptyState p {
+  margin: 0 0 18px;
+}
+
+/* ─── Step Actions (inline navigation, replaces sticky footer) ──────── */
+.stepActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 28px;
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.stepActions button {
+  min-width: 120px;
+}
+
+.bookingPrimaryButton {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border: 1px solid var(--accent) !important;
+}
+
+.bookingPrimaryButton:hover:not(:disabled) {
+  background-color: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+.bookingPrimaryButton:disabled {
+  opacity: 0.65;
+}
+
+.nextButtonShake {
+  animation: nextButtonShake 0.4s ease;
+}
+
+@keyframes nextButtonShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+.poweredBy {
+  margin-top: auto;
+  padding: 16px 20px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+.poweredBy a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.poweredBy a:hover {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+.widgetContainer .poweredBy {
+  padding: 8px 12px 12px;
+  font-size: 11px;
+}
+
+/* ─── Confirmation ──────────────────────────────────────────────────── */
+.confirmationContainer {
+  max-width: 540px;
+  margin: 32px auto;
+  text-align: center;
+  animation: fadeSlideUp 0.35s ease both;
+}
+
+.successIcon {
+  width: 72px;
+  height: 72px;
+  background: var(--success);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 18px;
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  box-shadow: 0 8px 28px rgba(82, 120, 98, 0.38);
+}
+
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.confirmationTitle {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 22px;
+  letter-spacing: -0.3px;
+}
+
+.confirmationCard {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 22px;
+  box-shadow: var(--shadow-lg);
+  text-align: left;
+  border: 1px solid var(--border-strong);
+  margin-bottom: 18px;
+}
+
+.confirmationCard h2 {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+}
+
+.confirmationDetails {
+  display: grid;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 14px;
+  font-size: 14px;
+}
+
+.detailRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detailRow span:first-child {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.detailRow span:last-child {
+  color: var(--text);
+  font-weight: 500;
+  text-align: right;
+}
+
+.totalPrice {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.barberInfoRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.confirmationBarberAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+/* ─── Success Modal ─────────────────────────────────────────────────── */
+.successModalContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+  text-align: center;
+}
+
+.successModalContent p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ─── Responsive: tablet ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .content {
+    padding: 20px 14px 40px;
+  }
+
+  .stepsContainer {
+    padding: 12px 14px 14px;
+  }
+
+  .servicesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .barberCard {
+    padding: 13px 14px;
+  }
+
+  .barberAvatar,
+  .skeletonAvatar {
+    width: 58px;
+    height: 58px;
+  }
+
+  .calendarDay {
+    min-width: 55px;
+    padding: 8px 4px;
+  }
+
+  .calendarDate {
+    font-size: 18px;
+  }
+
+  .calendarWeekday,
+  .calendarMonth {
+    font-size: 9px;
+  }
+
+  .slotsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 6px;
+  }
+
+  .slotButton {
+    padding: 10px 4px;
+    font-size: 12px;
+  }
+
+  .skeletonSlot {
+    height: 38px;
+  }
+
+  .formContainer {
+    padding: 16px;
+  }
+
+  .stepActions {
+    padding-top: 22px;
+  }
+
+  .confirmationContainer {
+    margin: 18px auto;
+    padding: 0 4px;
+  }
+
+  .confirmationCard {
+    padding: 16px;
+  }
+
+  .detailRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+}
+
+/* ─── Responsive: small phones ──────────────────────────────────────── */
+@media (max-width: 480px) {
+  .stepsContainer {
+    padding: 10px 12px 12px;
+  }
+
+  .calendarDay {
+    min-width: 50px;
+    padding: 7px 3px;
+  }
+
+  .calendarDate {
+    font-size: 16px;
+  }
+
+  .slotsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stepActions {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .stepActions button {
+    width: 100%;
+    min-width: unset;
+  }
+}

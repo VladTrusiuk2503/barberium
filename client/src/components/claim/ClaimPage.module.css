@@ -1,0 +1,648 @@
+.page,
+.statePage {
+  --navy: #12161d;
+  --navy-soft: #232b38;
+  --blue: #2196f3;
+  --blue-dark: #1878cc;
+  --ink: #202733;
+  --copy: #566274;
+  --line: #e4e9f0;
+  --paper: #f5f7fa;
+  --booking-bg: #fafaf8;
+  --booking-gold: #1a1a2e;
+  min-height: 100dvh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 18% 8%, rgba(33, 150, 243, 0.09), transparent 27rem),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.page *,
+.statePage * {
+  box-sizing: border-box;
+}
+
+.header {
+  width: min(1180px, calc(100% - 48px));
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brandIcon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  fill: var(--blue);
+}
+
+.brandWord {
+  color: #2d3748;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.main {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 38px 0 80px;
+}
+
+.intro {
+  max-width: 790px;
+  margin-bottom: 34px;
+}
+
+.intro h1 {
+  max-width: 760px;
+  margin: 15px 0 12px;
+  color: var(--navy);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.intro p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--copy);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 0.75fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.browserFrame {
+  position: relative;
+  overflow: hidden;
+  height: auto;
+  border: 1px solid #dce2e9;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 28px 65px -34px rgba(20, 29, 43, 0.38);
+}
+
+.previewChrome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e4e9f0;
+  color: #6b7280;
+  background-color: #f3f5f8;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(0, 0, 0, 0.035) 6px,
+    rgba(0, 0, 0, 0.035) 12px
+  );
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bookingPreviewPage {
+  min-height: auto;
+  height: auto;
+}
+
+.simulationCardButton {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.demoCalendar {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 24px;
+  padding: 4px 2px 12px;
+  overflow-x: auto;
+}
+
+.simulationActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e6e3de;
+}
+
+.simulationBack,
+.simulationNext,
+.demoBookButton {
+  min-width: 112px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.simulationBack {
+  border: 1px solid #d4d0c8;
+  color: #5e5a54;
+  background: #fff;
+}
+
+.simulationNext,
+.demoBookButton {
+  border: 1px solid #1a1a2e;
+  color: #ffffff;
+  background: #1a1a2e;
+}
+
+.simulationBack:disabled,
+.simulationNext:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.demoNotice {
+  margin: 14px 0 0;
+  color: #6e6b66;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.demoBookButton {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.summaryBack {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px;
+  border: 0;
+  color: #6e6b66;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.demoConfirmation {
+  padding: 46px 20px;
+  text-align: center;
+}
+
+.demoCheck {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  color: #fff;
+  background: #527862;
+}
+
+.demoConfirmation h2 {
+  margin: 0 0 8px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+}
+
+.demoConfirmation p {
+  margin: 0 auto;
+  max-width: 330px;
+  color: #6e6b66;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.demoConfirmation button {
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: 1px solid #d4d0c8;
+  border-radius: 8px;
+  color: #4f4b45;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formColumn {
+  position: sticky;
+  top: 24px;
+}
+
+.claimForm {
+  padding: 30px;
+  border: 1px solid #dfe5ec;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 25px 55px -34px rgba(20, 29, 43, 0.45);
+}
+
+.formLead {
+  margin: 0 0 4px;
+  color: var(--copy);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.field {
+  margin-top: 14px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #4a5568;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  outline: none;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.passwordField {
+  position: relative;
+}
+
+.passwordField input {
+  padding-right: 44px;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  color: #7a8492;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.passwordToggle:hover {
+  color: var(--ink);
+  background: #f0f3f6;
+}
+
+.passwordToggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.field input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.14);
+}
+
+.field input::placeholder {
+  color: #a4adba;
+}
+
+.formError {
+  margin: 12px 0 0;
+  padding: 9px 11px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #b42318;
+  background: #fef2f2;
+  font-size: 11px;
+}
+
+.claimButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--blue);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s, box-shadow 0.2s;
+}
+
+.claimButton:hover {
+  background: var(--blue-dark);
+  box-shadow: 0 13px 26px -13px rgba(33, 150, 243, 0.65);
+}
+
+.claimButton:active {
+  transform: translateY(1px);
+}
+
+.claimButton:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
+
+.lifetimePriceNote {
+  margin: 12px 0 0;
+  color: var(--copy);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.priceNow {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.mobileClaimBar {
+  display: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 24px;
+  background: rgba(10, 14, 20, 0.68);
+  backdrop-filter: blur(6px);
+}
+
+.bottomSheet {
+  position: relative;
+  width: min(480px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border-radius: 22px 22px 12px 12px;
+  background: #fff;
+  box-shadow: 0 -25px 80px rgba(0, 0, 0, 0.25);
+  animation: sheetIn 0.24s ease both;
+}
+
+.bottomSheet .claimForm {
+  border: 0;
+  box-shadow: none;
+}
+
+.sheetHandle {
+  width: 42px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 99px;
+  background: #dce1e7;
+}
+
+.closeButton {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #596474;
+  background: #f0f3f6;
+  cursor: pointer;
+}
+
+.statePage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px;
+}
+
+.statePage > .brand {
+  align-self: center;
+}
+
+.stateCard,
+.loadingCard {
+  width: min(430px, 100%);
+  margin: auto;
+  padding: 42px 36px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 24px 60px -35px rgba(20, 29, 43, 0.48);
+}
+
+.stateIcon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 15px;
+  color: #596474;
+  background: #edf1f5;
+}
+
+.stateCard h1,
+.loadingCard h1 {
+  margin: 0 0 9px;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 27px;
+  letter-spacing: -0.035em;
+}
+
+.stateCard p,
+.loadingCard p {
+  margin: 0;
+  color: var(--copy);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.stateLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+  color: var(--blue-dark);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.loadingSpinner {
+  width: 42px;
+  height: 42px;
+  display: block;
+  margin: 0 auto 20px;
+  border: 3px solid #dceeff;
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.unavailableWrap {
+  min-height: calc(100dvh - 76px);
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sheetIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 820px) {
+  .header {
+    width: calc(100% - 36px);
+    min-height: 64px;
+  }
+
+  .main {
+    width: 100%;
+    padding: 20px 18px 112px;
+  }
+
+  .intro {
+    margin-bottom: 22px;
+  }
+
+  .intro h1 {
+    margin-top: 12px;
+    font-size: clamp(30px, 9vw, 42px);
+  }
+
+  .intro p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .workspace {
+    display: block;
+  }
+
+  .formColumn {
+    display: none;
+  }
+
+  .browserFrame {
+    height: auto;
+    border-radius: 15px;
+  }
+
+  .bookingPreviewPage {
+    min-height: auto;
+  }
+
+  .mobileClaimBar {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    z-index: 50;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.68);
+    box-shadow: 0 14px 34px -16px rgba(45, 55, 72, 0.32);
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  }
+
+  .mobileClaimBar button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 9px;
+    color: #fff;
+    background: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .overlay {
+    padding: 12px;
+  }
+
+  .bottomSheet {
+    max-height: calc(100dvh - 12px);
+  }
+}
+
+@media (max-width: 430px) {
+  .intro h1 {
+    max-width: 100%;
+  }
+
+  .intro p {
+    margin-top: 16px;
+  }
+
+  .claimForm {
+    padding: 27px 22px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loadingSpinner,
+  .bottomSheet {
+    animation: none;
+  }
+
+  .claimButton {
+    transition: none;
+  }
+}

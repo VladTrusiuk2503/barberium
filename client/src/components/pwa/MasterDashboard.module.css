@@ -1,0 +1,550 @@
+:root {
+  --color-accent: #2196F3;
+  --color-accent-hover: #1976D2;
+  --color-accent-light: rgba(33, 150, 243, 0.12);
+  --color-primary-text: #0f1117;
+  --color-secondary-text: #6b7280;
+  --color-background-white: #ffffff;
+  --color-background-light: #f4f6f9;
+  --border-color: #e8eaed;
+  --border-radius: 16px;
+  --border-radius-sm: 12px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.dashboard {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--color-background-light);
+  padding:
+    calc(12px + var(--safe-top))
+    14px
+    calc(12px + var(--safe-bottom));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.headerMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--color-background-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.headerAvatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--color-accent-light);
+  background: var(--color-background-light);
+}
+
+.headerTitle {
+  flex: 1;
+  min-width: 0;
+}
+
+.welcomeTitle {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.date {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-secondary-text);
+}
+
+.headerActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.scheduleButton,
+.walkInButton {
+  width: 100%;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.scheduleButton {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.walkInButton {
+  background: #fff;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+}
+
+.blockTimeButton {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #0f172a;
+  border-radius: var(--border-radius-sm);
+  background: #0f172a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.blockNotice {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--border-radius-sm);
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  font-size: 13px;
+}
+
+.blockNotice p {
+  margin: 0;
+}
+
+.blockNotice button {
+  border: none;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondaryButton {
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+  padding: 0 16px;
+}
+
+.secondaryButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.summaryRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.summaryCard {
+  background: var(--color-background-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+  box-shadow: none;
+}
+
+.summaryValue {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+.summaryLabel {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--color-secondary-text);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.bookingButton {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.settingsCard {
+  flex-shrink: 0;
+  margin-top: 10px;
+  background: var(--color-background-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 14px 16px;
+  box-shadow: none;
+}
+
+.settingsText {
+  margin: 8px 0 12px;
+  font-size: 13px;
+  color: var(--color-secondary-text);
+  line-height: 1.4;
+}
+
+.settingsError {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #b91c1c;
+}
+
+.pinRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pinInput {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 0 12px;
+  font-size: 18px;
+  letter-spacing: 0.25em;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.scheduleButton svg {
+  flex-shrink: 0;
+}
+
+.scheduleButton:active {
+  transform: scale(0.98);
+  background: var(--color-accent-hover);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.upcomingCard {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: none;
+  overflow: hidden;
+  max-height: 45%;
+}
+
+.cardHeader {
+  flex-shrink: 0;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+.upcomingList,
+.loadingList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+.loadingItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+}
+
+.loadingDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upcomingItem {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  background: #fff;
+}
+
+.upcomingItem.nextItem {
+  border-color: var(--color-accent);
+  background: linear-gradient(135deg, #f0f8ff 0%, #e8f4fd 100%);
+}
+
+.upcomingTime {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.timeValue {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+.duration {
+  font-size: 11px;
+  color: var(--color-secondary-text);
+  background: #f0f2f5;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.upcomingInfo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clientName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clientPhone {
+  font-size: 12px;
+  color: var(--color-secondary-text);
+}
+
+.upcomingServices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.serviceTag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #f0f2f5;
+  color: var(--color-primary-text);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.moreTag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--color-secondary-text);
+  color: #fff;
+}
+
+.totalPrice {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.statusBadge {
+  align-self: start;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.statusBadge.pending {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.statusBadge.confirmed {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.statusBadge.completed {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.statusBadge.cancelled {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.emptyList,
+.errorState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--color-secondary-text);
+}
+
+.noAppointmentsIcon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.emptyList h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: var(--color-primary-text);
+}
+
+.emptyList p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.errorState p {
+  margin: 0 0 12px;
+  color: var(--color-primary-text);
+}
+
+.retryButton {
+  height: 44px;
+  padding: 0 24px;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.footer {
+  flex-shrink: 0;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.logoutButton {
+  width: 100%;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #fecaca;
+  border-radius: var(--border-radius-sm);
+  background: transparent;
+  color: #ef4444;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.logoutButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background-light: #111827;
+    --color-background-white: #1f2937;
+    --color-primary-text: #f9fafb;
+    --color-secondary-text: #9ca3af;
+    --border-color: #374151;
+  }
+
+  .headerMain {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+
+  .upcomingItem.nextItem {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1e3e5a 100%);
+  }
+
+  .duration,
+  .serviceTag {
+    background: #374151;
+  }
+}

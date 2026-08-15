@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" role="img" aria-label="No-show protection with Stripe card hold">
+  <rect width="480" height="200" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="36" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#0f172a">No-show protection</text>
+  <rect x="24" y="52" width="200" height="56" rx="8" fill="#fff" stroke="#e2e8f0"/>
+  <text x="40" y="76" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">Card hold at booking</text>
+  <text x="40" y="94" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">Via your Stripe account</text>
+  <rect x="240" y="52" width="216" height="56" rx="8" fill="#fff" stroke="#e2e8f0"/>
+  <text x="256" y="76" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#334155">Auto-capture on no-show</text>
+  <text x="256" y="94" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">Optional deposit amount</text>
+  <text x="24" y="148" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">Settings - No-show protection - Connect Stripe first</text>
+</svg>

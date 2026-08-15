@@ -1,0 +1,260 @@
+.masterMonthView {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Week day headers ────────────────────────────────────── */
+
+.masterMonthView__header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 8px;
+}
+
+.masterMonthView__weekday {
+  text-align: center;
+  font-weight: 600;
+  font-size: 11px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 8px 2px;
+}
+
+/* ── Calendar grid ───────────────────────────────────────── */
+
+.masterMonthView__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+/* ── Day cell ────────────────────────────────────────────── */
+
+.masterMonthView__cell {
+  min-height: 80px;
+  background-color: #ffffff;
+  border: 1px solid #e8eaed;
+  border-radius: 8px;
+  padding: 6px;
+  cursor: default;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.masterMonthView__cell_clickable {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.masterMonthView__cell_clickable:active {
+  background-color: #eff6ff;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.15);
+}
+
+.masterMonthView__cell_inactive {
+  background-color: #f9fafb;
+  opacity: 0.55;
+}
+
+.masterMonthView__cell_today {
+  background-color: #eff6ff;
+  border-color: #2196F3;
+  border-width: 1.5px;
+}
+
+.masterMonthView__cell_holiday {
+  background-color: #fff7ed;
+  border-color: #f97316;
+}
+
+.masterMonthView__cell_nonWorking {
+  background-color: #f9fafb;
+  opacity: 0.6;
+}
+
+/* ── Date number ─────────────────────────────────────────── */
+
+.masterMonthView__dateNumber {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.masterMonthView__holidayBadge {
+  font-size: 12px;
+}
+
+.masterMonthView__offBadge {
+  font-size: 9px;
+  opacity: 0.55;
+}
+
+.masterMonthView__holidayLabel {
+  font-size: 9px;
+  color: #f97316;
+  font-weight: 500;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.masterMonthView__offLabel {
+  font-size: 9px;
+  color: #9ca3af;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ── Booking summary ─────────────────────────────────────── */
+
+.masterMonthView__summary {
+  margin-top: 5px;
+}
+
+.masterMonthView__totalBookings {
+  font-size: 10px;
+  font-weight: 600;
+  color: #2196F3;
+  margin-bottom: 3px;
+}
+
+.masterMonthView__statusSquares {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.masterMonthView__statusSquare {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  padding: 2px 5px;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 700;
+  color: white;
+}
+
+.masterMonthView__statusSquare_status_pending   { background-color: #f59e0b; }
+.masterMonthView__statusSquare_status_confirmed { background-color: #2196F3; }
+.masterMonthView__statusSquare_status_completed { background-color: #10b981; }
+.masterMonthView__statusSquare_status_cancelled { background-color: #ef4444; }
+.masterMonthView__statusSquare_status_noshow    { background-color: #6b7280; }
+
+/* ── Loading ─────────────────────────────────────────────── */
+
+.masterMonthView__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 360px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ── Mobile adjustments ──────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .masterMonthView {
+    padding: 8px;
+  }
+
+  .masterMonthView__cell {
+    min-height: 64px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+
+  .masterMonthView__dateNumber {
+    font-size: 12px;
+  }
+
+  .masterMonthView__weekday {
+    font-size: 10px;
+    padding: 6px 1px;
+  }
+}
+
+@media (max-width: 360px) {
+  .masterMonthView__cell {
+    min-height: 54px;
+    padding: 3px;
+  }
+
+  .masterMonthView__dateNumber {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  .masterMonthView__grid {
+    gap: 2px;
+  }
+
+  .masterMonthView__statusSquares {
+    gap: 2px;
+  }
+
+  .masterMonthView__statusSquare {
+    min-width: 14px;
+    padding: 1px 4px;
+    font-size: 8px;
+  }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+
+.masterMonthView::-webkit-scrollbar { width: 4px; }
+.masterMonthView::-webkit-scrollbar-track { background: transparent; }
+.masterMonthView::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
+
+/* ── Dark mode ───────────────────────────────────────────── */
+
+@media (prefers-color-scheme: dark) {
+  .masterMonthView {
+    background: #1f2937;
+  }
+
+  .masterMonthView__cell {
+    background: #111827;
+    border-color: #374151;
+  }
+
+  .masterMonthView__dateNumber {
+    color: #f3f4f6;
+  }
+
+  .masterMonthView__weekday {
+    color: #6b7280;
+  }
+
+  .masterMonthView__cell_today {
+    background: #1e3a5f;
+    border-color: #60a5fa;
+  }
+
+  .masterMonthView__cell_holiday {
+    background: #1c1007;
+    border-color: #f97316;
+  }
+
+  .masterMonthView__cell_inactive,
+  .masterMonthView__cell_nonWorking {
+    background: #1a2033;
+  }
+}

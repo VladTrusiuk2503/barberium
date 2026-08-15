@@ -1,0 +1,131 @@
+.container {
+    position: relative;
+    z-index: 20;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid #4A5568;
+    border-radius: 10px;
+    padding: 4px 6px;
+    box-sizing: border-box;
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.container:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: #5D6D7E;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.container:focus-within {
+    border-color: #4299E1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+}
+
+.arrowStack {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.arrowButton {
+    width: 20px;
+    height: 14px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #A0AEC0;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.arrowButton:hover:not(:disabled) {
+    color: #F7FAFC;
+}
+
+.arrowButton:focus-visible {
+    outline: none;
+    color: #4299E1;
+}
+
+.arrowButton:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.locationButton {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    cursor: pointer;
+    box-sizing: border-box;
+    gap: 6px;
+}
+
+.locationButton:focus {
+    outline: none;
+}
+
+.locationIcon {
+    color: #718096;
+    font-size: 16px;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: color 0.18s ease;
+}
+
+.locationAvatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.locationButton:hover .locationIcon {
+    color: #A0AEC0;
+}
+
+.locationName {
+    font-size: 12px;
+    font-weight: 600;
+    color: #F7FAFC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+    min-width: 0;
+}
+
+.sidebarClosed .container {
+    display: none;
+}
+
+@media (max-height: 600px) {
+    .arrowButton {
+        height: 12px;
+    }
+    .locationButton {
+        padding: 2px 3px;
+    }
+}

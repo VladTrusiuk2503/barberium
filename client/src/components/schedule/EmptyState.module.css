@@ -1,0 +1,135 @@
+/* EmptyState.module.css */
+
+.emptyState {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background-color: #f9fafb;
+  min-height: 400px;
+  width: 100%;
+  padding-top: 80px;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+.emptyStateContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  text-align: center;
+  padding: 32px;
+  max-width: 400px;
+  animation: fadeIn 0.3s ease-out;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.emptyStateIcon {
+  color: #9ca3af;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+.emptyStateText {
+  font-size: 18px;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+}
+
+.emptyStateSubtext {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .emptyState {
+    padding-top: 60px;
+  }
+  .emptyStateIcon {
+    width: 48px;
+    height: 48px;
+  }
+  .emptyStateText {
+    font-size: 16px;
+  }
+  .emptyStateSubtext {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .emptyState {
+    padding-top: 50px;
+  }
+  .emptyStateIcon {
+    width: 40px;
+    height: 40px;
+  }
+  .emptyStateText {
+    font-size: 15px;
+  }
+  .emptyStateSubtext {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .emptyState {
+    padding-top: 40px;
+  }
+  .emptyStateIcon {
+    width: 36px;
+    height: 36px;
+  }
+  .emptyStateText {
+    font-size: 14px;
+  }
+  .emptyStateSubtext {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .emptyState {
+    background-color: #1a1a1a;
+  }
+  
+  .emptyStateContent {
+    background-color: #2d2d2d;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  .emptyStateIcon {
+    color: #6b7280;
+  }
+  
+  .emptyStateText {
+    color: #e5e7eb;
+  }
+  
+  .emptyStateSubtext {
+    color: #9ca3af;
+  }
+}

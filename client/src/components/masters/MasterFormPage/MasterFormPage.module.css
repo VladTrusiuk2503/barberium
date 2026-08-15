@@ -1,0 +1,806 @@
+﻿/* MasterFormPage.module.css */
+
+.formPage {
+  min-height: 100vh;
+  background-color: #F8F8F8;
+}
+
+.formPage__content {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.formPage__subHeader {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  color: #212121;
+}
+
+.formPage__label {
+  font-weight: 500;
+  color: #212121;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.formPage__input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #212121;
+  background-color: white;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.formPage__input:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+/* Avatar Section */
+.formPage__avatarSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #F0F0F0;
+}
+
+.formPage__avatarPlaceholder {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s;
+  position: relative;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.formPage__avatarPlaceholder:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
+}
+
+.formPage__avatarPlaceholder.uploading {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.formPage__avatarPlaceholder span {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.formPage__avatarHint {
+  margin: -8px 0 0;
+  font-size: 12px;
+  color: #9E9E9E;
+  text-align: center;
+}
+
+.avatarImage {
+  width: auto;
+  max-width: 220px;
+  height: auto;
+  max-height: 220px;
+  border-radius: 8px;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.defaultCameraIcon {
+  width: 120px;
+  height: 120px;
+  padding: 0;
+  border-radius: 8px;
+  opacity: 0.4;
+  border: 1px dashed #afafaf;
+  object-fit: contain;
+}
+
+.uploadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #F3F3F3;
+  border-top: 4px solid #2196F3;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Toggle Items */
+.formPage__toggleItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #F0F0F0;
+}
+
+.formPage__toggleLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: #212121;
+}
+
+.formPage__toggleStatus {
+  font-size: 14px;
+  color: #666;
+  margin-right: 10px;
+}
+
+.formPage__switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+
+.formPage__switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.formPage__slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.formPage__slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+.formPage__switch input:checked + .formPage__slider {
+  background-color: #2196F3;
+}
+
+.formPage__switch input:checked + .formPage__slider:before {
+  transform: translateX(22px);
+}
+
+/* Tooltip Styles */
+.formPage__toggleLabelWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.formPage__tooltipContainer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: help;
+}
+
+.formPage__tooltipIconHighlight {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #2196F3;
+  border-radius: 50%;
+  cursor: help;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.formPage__tooltipIconHighlight svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.formPage__tooltipIconHighlight:hover {
+  transform: scale(1.08);
+  background: #1976D2;
+  box-shadow: 0 2px 5px rgba(33, 150, 243, 0.4);
+}
+
+.formPage__tooltipCard {
+  visibility: hidden;
+  position: absolute;
+  z-index: 1000;
+  bottom: 130%;
+  left: 0;
+  width: 280px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2), 0 5px 10px rgba(0,0,0,0.1);
+  padding: 12px;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
+  transform: translateY(10px);
+  border: 1px solid #E0E0E0;
+}
+
+.formPage__tooltipContainer:hover .formPage__tooltipCard {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.formPage__tooltipCardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2196F3;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #E3F2FD;
+}
+
+.formPage__tooltipCardText {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.formPage__tooltipCardText ul {
+  margin: 6px 0 0 16px;
+  padding: 0;
+}
+
+.formPage__tooltipCardText li {
+  margin: 4px 0;
+  color: #555;
+}
+
+.formPage__tooltipCardText strong {
+  color: #2196F3;
+  font-weight: 600;
+}
+
+/* Arrow for tooltip card */
+.formPage__tooltipCard::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 15px;
+  border-width: 8px;
+  border-style: solid;
+  border-color: white transparent transparent transparent;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+}
+
+.formPage__tooltipCard::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 15px;
+  border-width: 9px;
+  border-style: solid;
+  border-color: #E0E0E0 transparent transparent transparent;
+  z-index: -1;
+}
+
+@media (max-width: 767px) {
+  .formPage__tooltipCard {
+    width: 260px;
+    left: -100px;
+  }
+  
+  .formPage__tooltipCard::before,
+  .formPage__tooltipCard::after {
+    left: 115px;
+  }
+}
+
+/* Services */
+.formPage__serviceItem {
+  padding: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #F0F0F0;
+  margin-bottom: 12px;
+}
+
+.formPage__serviceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Simplified Service Pricing Styles */
+.formPage__pricingSection {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #F8F8F8;
+  border-radius: 8px;
+}
+
+.formPage__pricingInfo {
+  margin-bottom: 12px;
+}
+
+.formPage__basePriceDisplay {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.formPage__customPriceToggle {
+  margin: 12px 0;
+}
+
+.formPage__checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #212121;
+  font-weight: 500;
+}
+
+.formPage__checkboxLabel input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+.formPage__customPriceInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #E0E0E0;
+}
+
+.formPage__customPriceInput {
+  flex: 1;
+  max-width: 150px;
+  padding: 8px 12px;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: white;
+  transition: all 0.2s;
+}
+
+.formPage__customPriceInput:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.formPage__priceCurrency {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.formPage__headerActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.loading, 
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  font-size: 16px;
+  color: #666;
+}
+
+.error {
+  color: #F44336;
+}
+
+/* Schedule Card Styles */
+.formPage__scheduleCard {
+  padding: 12px 16px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #F0F0F0;
+  margin-bottom: 12px;
+}
+
+.formPage__scheduleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.formPage__scheduleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.formPage__dayName {
+  font-size: 15px;
+  font-weight: 500;
+  min-width: 85px;
+  color: #212121;
+}
+
+.formPage__applyScheduleBtn {
+  display: block;
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2196F3;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.formPage__applyScheduleBtn:hover {
+  text-decoration: underline;
+}
+
+.formPage__applyScheduleBtn:focus-visible {
+  outline: 2px solid #2196F3;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.formPage__timeRange {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.formPage__timeDash {
+  font-size: 14px;
+  font-weight: 500;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.formPage__breakCheckbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+  white-space: nowrap;
+  margin-top: 12px;
+}
+
+.formPage__breakCheckbox input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+.formPage__breakRow {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #F0F0F0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formPage__breakLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+}
+
+.formPage__breakTimeRange {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+/* TimePicker Styles */
+.timePickerContainer {
+  display: inline-flex;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  transition: all 0.2s;
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.formPage__timeRange .timePickerContainer,
+.formPage__breakTimeRange .timePickerContainer {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+}
+
+.timePickerContainer:focus-within {
+  border-color: #2196F3;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.timeSelect,
+.minuteSelect,
+.periodSelect {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #212121;
+  cursor: pointer;
+  outline: none;
+  border-radius: 0;
+  transition: color 0.2s;
+  text-align: center;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  width: auto;
+}
+
+.timeSelect {
+  min-width: 44px;
+  padding: 8px 6px;
+}
+
+.minuteSelect {
+  min-width: 48px;
+  padding: 8px 6px;
+}
+
+.periodSelect {
+  min-width: 52px;
+  padding: 8px 6px;
+}
+
+.timeSelect:hover:not(:disabled),
+.minuteSelect:hover:not(:disabled),
+.periodSelect:hover:not(:disabled) {
+  color: #2196F3;
+}
+
+.timeSelect:focus,
+.minuteSelect:focus,
+.periodSelect:focus {
+  color: #2196F3;
+}
+
+.timeSelect:disabled,
+.minuteSelect:disabled,
+.periodSelect:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.timeSeparator {
+  font-size: 14px;
+  font-weight: 500;
+  color: #999;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* Responsive Styles */
+@media (max-width: 767px) {
+  .formPage__content {
+    padding: 16px;
+    gap: 20px;
+  }
+  
+  .formPage__avatarSection {
+    padding: 20px;
+  }
+  
+  .avatarImage, 
+  .defaultCameraIcon {
+    max-width: 200px;
+    max-height: 200px;
+  }
+  
+  .formPage__avatarPlaceholder {
+    width: auto;
+  }
+  
+  .formPage__scheduleCard {
+    padding: 12px;
+  }
+
+  .formPage__scheduleRow {
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .formPage__timeRange,
+  .formPage__breakTimeRange {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .formPage__timeRange .formPage__timeDash,
+  .formPage__breakTimeRange .formPage__timeDash {
+    display: none;
+  }
+  
+  .formPage__dayName {
+    min-width: auto;
+  }
+
+  .formPage__scheduleHeader .formPage__switch {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  
+  .formPage__headerActions {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+  
+  .formPage__headerActions button {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .formPage__timeRange .timePickerContainer,
+  .formPage__breakTimeRange .timePickerContainer {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    justify-content: space-evenly;
+  }
+  
+  .timeSelect,
+  .minuteSelect,
+  .periodSelect {
+    font-size: 15px;
+    padding: 10px 8px;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+  }
+
+  .timeSeparator {
+    font-size: 15px;
+    padding: 0 2px;
+  }
+  
+  .formPage__tooltipCard {
+    width: 260px;
+    left: -100px;
+  }
+  
+  .formPage__tooltipCard::before,
+  .formPage__tooltipCard::after {
+    left: 115px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .formPage__content {
+    max-width: 700px;
+  }
+
+  .formPage__breakRow {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .formPage__breakLabel {
+    min-width: 85px;
+    flex-shrink: 0;
+  }
+
+  .formPage__breakTimeRange {
+    width: auto;
+    flex: 1;
+  }
+  
+  .timeSelect {
+    min-width: 50px;
+  }
+  
+  .minuteSelect {
+    min-width: 55px;
+  }
+  
+  .periodSelect {
+    min-width: 60px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .formPage__content {
+    max-width: 800px;
+  }
+
+  .formPage__breakRow {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .formPage__breakLabel {
+    min-width: 85px;
+    flex-shrink: 0;
+  }
+
+  .formPage__breakTimeRange {
+    width: auto;
+    flex: 1;
+  }
+}

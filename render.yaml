@@ -1,0 +1,122 @@
+# Render Blueprint routes for barberium.app static site.
+# REQUIRED: In Render Dashboard → barberium-frontend → Redirects/Rewrites,
+# sync these rules (or connect this Blueprint). Without rewrites, only paths
+# with pre-built index.html folders work; dynamic /online-booking/:slug and
+# /qr-login/:id rely on rewrites OR post-build static-spa-paths generation.
+services:
+  - type: web
+    name: barberium-frontend
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+      - path: /workbox-*.js
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+      - path: /app.html
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+      - path: /version.json
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+    routes:
+      - type: redirect
+        source: /landing
+        destination: /
+      # Marketing pages ship as <route>/index.html. Render does not resolve a
+      # directory for an extensionless path, so without these the catch-all
+      # below answers with the SPA shell — which then bounces back here and
+      # the browser reload-loops. Must stay above the catch-all.
+      - type: rewrite
+        source: /home
+        destination: /home/index.html
+      - type: rewrite
+        source: /pricing
+        destination: /pricing/index.html
+      - type: rewrite
+        source: /instruction
+        destination: /instruction/index.html
+      - type: rewrite
+        source: /terms
+        destination: /terms/index.html
+      - type: rewrite
+        source: /privacy
+        destination: /privacy/index.html
+      - type: rewrite
+        source: /refund
+        destination: /refund/index.html
+      - type: rewrite
+        source: /features
+        destination: /features/index.html
+      - type: rewrite
+        source: /features/online-booking
+        destination: /features/online-booking/index.html
+      - type: rewrite
+        source: /features/scheduling
+        destination: /features/scheduling/index.html
+      - type: rewrite
+        source: /features/clients
+        destination: /features/clients/index.html
+      - type: rewrite
+        source: /features/reminders
+        destination: /features/reminders/index.html
+      - type: rewrite
+        source: /features/no-show-protection
+        destination: /features/no-show-protection/index.html
+      - type: rewrite
+        source: /features/staff-app
+        destination: /features/staff-app/index.html
+      - type: rewrite
+        source: /features/reports
+        destination: /features/reports/index.html
+      - type: rewrite
+        source: /features/booking-widget
+        destination: /features/booking-widget/index.html
+      - type: rewrite
+        source: /features/multi-location
+        destination: /features/multi-location/index.html
+      - type: rewrite
+        source: /alternatives/booksy
+        destination: /alternatives/booksy/index.html
+      - type: rewrite
+        source: /alternatives/squire
+        destination: /alternatives/squire/index.html
+      - type: rewrite
+        source: /online-booking/*
+        destination: /app.html
+      - type: rewrite
+        source: /booking-widget/*
+        destination: /app.html
+      - type: rewrite
+        source: /qr-login/*
+        destination: /app.html
+      - type: rewrite
+        source: /master/*
+        destination: /app.html
+      # Nested CRM deep-links (Update → hard reload). Prefer Dashboard sync of
+      # these + the catch-all; build also emits static shells for fixed paths.
+      - type: rewrite
+        source: /settings/*
+        destination: /app.html
+      - type: rewrite
+        source: /clients/*
+        destination: /app.html
+      - type: rewrite
+        source: /masters/*
+        destination: /app.html
+      - type: rewrite
+        source: /services/*
+        destination: /app.html
+      - type: rewrite
+        source: /locations/*
+        destination: /app.html
+      - type: rewrite
+        source: /discounts/*
+        destination: /app.html
+      - type: rewrite
+        source: /*
+        destination: /app.html

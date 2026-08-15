@@ -1,0 +1,212 @@
+/* LocationListItem.module.css */
+.card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #E5E5E5;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    border-color: #D0D0D0;
+}
+
+/* Active State */
+.activeCard {
+    border-color: transparent;
+    background: #007bff;
+    box-shadow: 0 4px 16px rgba(0, 123, 255, 0.28);
+}
+
+.activeCard:hover {
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.35);
+}
+
+.cardContent {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    gap: 12px;
+}
+
+/* Icon Section */
+.iconSection {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #F0F0F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #9E9E9E;
+    font-size: 18px;
+    transition: all 0.25s ease;
+}
+
+.activeCard .iconSection {
+    background: rgba(255, 255, 255, 0.22);
+    color: white;
+}
+
+.iconSectionWithLogo {
+    background: transparent;
+    padding: 0;
+    overflow: hidden;
+}
+
+.activeCard .iconSectionWithLogo {
+    background: transparent;
+}
+
+.logoImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Info Section */
+.infoSection {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.nameRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+}
+
+.name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #212121;
+    letter-spacing: -0.1px;
+}
+
+.activeCard .name {
+    color: white;
+}
+
+.activeBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: white;
+    color: #007bff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.address {
+    font-size: 12px;
+    color: #9E9E9E;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: 0.1px;
+}
+
+.activeCard .address {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Actions Section */
+.actionsSection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.deleteButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    transition: all 0.2s ease;
+    color: #BDBDBD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deleteButton:hover {
+    background-color: #FFEBEE;
+    color: #F44336;
+}
+
+.activeCard .deleteButton {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.activeCard .deleteButton:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: white;
+}
+
+.switchButton {
+    background: white;
+    border: 1px solid #E0E0E0;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    color: #212121;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.1px;
+}
+
+.switchButton:hover {
+    border-color: #C0C0C0;
+    background: #FAFAFA;
+}
+
+.switchButton:active {
+    background: #F5F5F5;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .cardContent {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .iconSection {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .switchButton {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    .address {
+        white-space: normal;
+        font-size: 11px;
+    }
+
+    .name {
+        font-size: 14px;
+    }
+}

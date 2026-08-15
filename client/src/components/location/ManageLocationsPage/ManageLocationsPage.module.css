@@ -1,0 +1,47 @@
+﻿.pageContainer {
+    min-height: 100vh;
+    background-color: #F8F8F8;
+    position: relative;
+}
+
+.content {
+    padding: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.loading, .emptyList {
+    text-align: center;
+    padding: 50px;
+    font-size: 16px;
+    color: #757575;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.floatingButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+@media (min-width: 769px) {
+    .floatingButton {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .floatingButton {
+        display: block;
+    }
+}

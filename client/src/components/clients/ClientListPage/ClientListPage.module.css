@@ -1,0 +1,275 @@
+﻿.clientsPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+}
+.clientsPage__listContainer {
+  padding: 0;
+  flex: 1;
+  background-color: white;
+}
+.noData {
+  text-align: center;
+  padding: 48px 20px;
+  color: #666;
+  font-size: 16px;
+  background: white;
+  margin: 20px;
+  border-radius: 8px;
+  border: 1px dashed #ddd;
+}
+.clientsPage__mobileList {
+  display: block;
+  padding: 0 16px;
+}
+.clientsPage__mobileItem {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid #eaeaea;
+  cursor: pointer;
+  gap: 16px;
+  transition: background-color 0.2s;
+  animation: fadeIn 0.3s ease-out;
+}
+.clientsPage__mobileItem:hover {
+  background-color: #f9f9f9;
+}
+.clientsPage__mobileItem:last-child {
+  border-bottom: none;
+}
+.clientsPage__mobileDetails {
+  flex: 1;
+  min-width: 0;
+}
+.clientsPage__mobileName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #212121;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clientsPage__mobilePhone {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2196F3;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.clientsPage__mobileStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.clientsPage__stat {
+  font-size: 13px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.clientsPage__mobileArrow {
+  color: #999;
+  font-size: 20px;
+  font-weight: 300;
+  flex-shrink: 0;
+  align-self: center;
+}
+.clientsPage__table {
+  display: none;
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #eaeaea;
+}
+.clientsPage__tableHeader {
+  display: grid;
+  grid-template-columns: minmax(250px, 2fr) minmax(180px, 1.5fr) 120px minmax(180px, 1.5fr) 50px;
+  gap: 16px;
+  padding: 16px 20px;
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #eaeaea;
+  font-weight: 600;
+  color: #666;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  align-items: center;
+}
+.clientsPage__tableRow {
+  display: grid;
+  grid-template-columns: minmax(250px, 2fr) minmax(180px, 1.5fr) 120px minmax(180px, 1.5fr) 50px;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  align-items: center;
+  min-height: 72px;
+  animation: fadeIn 0.3s ease-out;
+}
+.clientsPage__tableRow:hover {
+  background-color: #f9f9f9;
+}
+.clientsPage__tableRow:last-child {
+  border-bottom: none;
+}
+.clientsPage__tableCell_name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #212121;
+  line-height: 1.4;
+  overflow: hidden;
+}
+.clientsPage__tableCell_name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clientsPage__tableCell {
+  font-size: 14px;
+  color: #212121;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clientsPage__phone {
+  font-weight: 500;
+}
+.clientsPage__tableCell_actions {
+  text-align: center;
+  color: #999;
+  font-size: 16px;
+  font-weight: 300;
+}
+.arrowIcon {
+  display: inline-block;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 768px) {
+  .clientsPage__listContainer {
+    padding: 20px;
+  }
+  .clientsPage__mobileList {
+    display: none;
+  }
+  .clientsPage__table {
+    display: block;
+  }
+  .noData {
+    margin: 0;
+    margin-top: 20px;
+  }
+}
+@media (max-width: 767px) {
+  .clientsPage__mobileList {
+    display: block;
+  }
+  .clientsPage__table {
+    display: none;
+  }
+  .clientsPage__mobileItem {
+    align-items: center;
+  }
+  .clientsPage__mobileName {
+    font-size: 15px;
+  }
+  .clientsPage__mobilePhone {
+    font-size: 13px;
+  }
+  .clientsPage__stat {
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .clientsPage__mobileList {
+    padding: 0 12px;
+  }
+  .clientsPage__mobileItem {
+    padding: 12px 0;
+    gap: 12px;
+  }
+  .clientsPage__mobileStats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .clientsPage__stat {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .clientsPage__mobileItem {
+    gap: 10px;
+  }
+  .clientsPage__mobileName {
+    font-size: 14px;
+  }
+  .clientsPage__mobilePhone {
+    font-size: 12px;
+  }
+}
+.clientsPage__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  font-size: 16px;
+  color: #666;
+  background: white;
+  margin: 20px;
+  border-radius: 8px;
+}
+.clientsPage__error {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 16px;
+  margin: 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  border: 1px solid #ffcdd2;
+}
+
+/* Floating button */
+.clientsPage__floatingButton {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+/* Hide floating button on desktop */
+@media (min-width: 769px) {
+  .clientsPage__floatingButton {
+    display: none;
+  }
+}
+
+/* Show floating button only on mobile */
+@media (max-width: 768px) {
+  .clientsPage__floatingButton {
+    display: block;
+  }
+}

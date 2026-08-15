@@ -1,0 +1,460 @@
+﻿.servicesPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+}
+
+.servicesPage__listContainer {
+  flex: 1;
+  padding: 0;
+  background-color: white;
+  position: relative;
+  min-height: 500px;
+}
+
+/* Loading container */
+.servicesPage__loadingContainer {
+  flex: 1;
+  position: relative;
+  min-height: 500px;
+  width: 100%;
+}
+
+/* Empty state */
+.servicesPage__emptyState {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+}
+
+.servicesPage__emptyStateContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  padding: 20px;
+  transform: translateY(-20px);
+}
+
+.servicesPage__emptyStateIcon {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.servicesPage__emptyStateText {
+  font-size: 18px;
+  color: #666;
+  margin: 0;
+  font-weight: 500;
+}
+
+.servicesPage__emptyStateButton {
+  min-width: 200px;
+}
+
+/* Error states */
+.servicesPage__errorContainer {
+  flex: 1;
+  position: relative;
+  min-height: 500px;
+  width: 100%;
+}
+
+.servicesPage__errorContent {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.servicesPage__errorText {
+  font-size: 18px;
+  color: #dc3545;
+  margin: 0;
+  font-weight: 500;
+  background-color: #f8d7da;
+  padding: 16px 24px;
+  border-radius: 8px;
+  border: 1px solid #f5c6cb;
+  width: 100%;
+}
+
+.servicesPage__errorButton {
+  min-width: 200px;
+}
+
+.servicesPage__errorBanner {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 12px 16px;
+  margin: 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: 1px solid #f5c6cb;
+  text-align: center;
+}
+
+/* Status badges */
+.statusBadge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.statusActive {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+.statusInactive {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+.statusDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.statusDot.statusActive {
+  background-color: #4caf50;
+}
+
+.statusDot.statusInactive {
+  background-color: #f44336;
+}
+
+/* Discount chip */
+.discountChip {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: #e3f2fd;
+  color: #1976d2;
+  border: 1px solid #bbdefb;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease;
+  max-width: fit-content;
+  white-space: nowrap;
+}
+
+.discountChip__text {
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Mobile list */
+.servicesPage__mobileList {
+  display: block;
+  padding: 0 16px;
+}
+
+.servicesPage__mobileItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid #eaeaea;
+  cursor: pointer;
+  gap: 12px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.servicesPage__mobileItem:last-child {
+  border-bottom: none;
+}
+
+.servicesPage__mobileItem:hover {
+  background-color: #f9f9f9;
+}
+
+.servicesPage__mobileDetails {
+  flex: 1;
+  min-width: 0;
+}
+
+.servicesPage__mobileHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.servicesPage__mobileName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #212121;
+  line-height: 1.4;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.servicesPage__mobileStatus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #666;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.servicesPage__mobileDescription {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.servicesPage__mobileMeta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.servicesPage__mobileMeta .discountChip {
+  margin-top: 4px;
+  background-color: #e3f2fd;
+  border: 1px solid #bbdefb;
+}
+
+.servicesPage__mobileDuration {
+  font-size: 14px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.servicesPage__mobileRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.servicesPage__mobilePrice {
+  font-size: 16px;
+  font-weight: 600;
+  color: #212121;
+  white-space: nowrap;
+}
+
+.servicesPage__mobileArrow {
+  color: #999;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Desktop table */
+.servicesPage__table {
+  display: none;
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #eaeaea;
+}
+
+.servicesPage__tableHeader {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) 120px 140px minmax(120px, 1fr) 100px 40px;
+  gap: 16px;
+  padding: 16px 20px;
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #eaeaea;
+  font-weight: 600;
+  color: #666;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  align-items: center;
+}
+
+.servicesPage__tableRow {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) 120px 140px minmax(120px, 1fr) 100px 40px;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  align-items: center;
+  min-height: 72px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.servicesPage__tableRow:hover {
+  background-color: #f9f9f9;
+}
+
+.servicesPage__tableRow:last-child {
+  border-bottom: none;
+}
+
+.servicesPage__tableCell {
+  font-size: 14px;
+  color: #212121;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.servicesPage__tableCell_name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.serviceDescription {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-width: 100%;
+}
+
+.servicesPage__tableCell_actions {
+  text-align: center;
+  color: #999;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+/* Floating button */
+.servicesPage__floatingButton {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+/* Hide floating button on desktop */
+@media (min-width: 769px) {
+  .servicesPage__floatingButton {
+    display: none;
+  }
+}
+
+/* Show floating button only on mobile */
+@media (max-width: 768px) {
+  .servicesPage__floatingButton {
+    display: block;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Media queries */
+@media (min-width: 768px) {
+  .servicesPage__listContainer {
+    padding: 20px;
+  }
+
+  .servicesPage__mobileList {
+    display: none;
+  }
+
+  .servicesPage__table {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .servicesPage__mobileList {
+    display: block;
+  }
+
+  .servicesPage__table {
+    display: none;
+  }
+
+  .servicesPage__mobileHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .servicesPage__mobileStatus {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .servicesPage__mobileItem {
+    padding: 14px 0;
+  }
+
+  .servicesPage__mobileName {
+    font-size: 15px;
+  }
+
+  .servicesPage__mobilePrice {
+    font-size: 15px;
+  }
+
+  .servicesPage__mobileMeta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

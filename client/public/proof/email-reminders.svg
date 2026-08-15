@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" role="img" aria-label="Email reminder settings">
+  <rect width="480" height="200" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="24" y="36" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#0f172a">Notifications</text>
+  <rect x="24" y="52" width="432" height="36" rx="8" fill="#fff" stroke="#e2e8f0"/>
+  <text x="40" y="74" font-family="system-ui,sans-serif" font-size="11" fill="#334155">Appointment reminder email</text>
+  <rect x="400" y="62" width="40" height="20" rx="10" fill="#16a34a"/>
+  <circle cx="428" cy="72" r="8" fill="#fff"/>
+  <rect x="24" y="96" width="432" height="36" rx="8" fill="#fff" stroke="#e2e8f0"/>
+  <text x="40" y="118" font-family="system-ui,sans-serif" font-size="11" fill="#334155">Send reminder 24 hours before</text>
+  <text x="24" y="168" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">Email only - no SMS add-on fees</text>
+</svg>

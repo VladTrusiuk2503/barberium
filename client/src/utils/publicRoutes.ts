@@ -1,0 +1,15 @@
+export {
+  getAppRouteZone,
+  isAdminAuthRoute,
+  isBookingRoute,
+  isEmailPublicRoute,
+  isMasterZoneRoute,
+  isPublicAppRoute,
+  isStandalonePwa,
+  isStaticPublicRoute,
+  isUnauthenticatedFriendlyRoute,
+  shouldUseAnonymousApi,
+  hasAdminSession,
+  hasMasterSession,
+  type AppRouteZone,
+} from './appRouteZones';

@@ -1,0 +1,289 @@
+﻿/* HolidayCalendar.module.css */
+
+.calendarWrapper {
+    max-width: 800px;
+    width: 100%;
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #EEEEEE;
+    display: flex;
+    flex-direction: column;
+    min-height: 550px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 0 8px;
+    flex-shrink: 0;
+}
+
+.monthTitle {
+    font-size: 24px;
+    font-weight: 600;
+    color: #212121;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+}
+
+.navButton {
+    background: white;
+    border: 1px solid #EEEEEE;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 10px 18px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.navButton:hover {
+    background-color: #F8F8F8;
+}
+
+.navButton:active {
+    transform: scale(0.95);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    flex: 1;
+}
+
+.dayOfWeek {
+    text-align: center;
+    font-weight: 500;
+    color: #757575;
+    font-size: 14px;
+    padding: 12px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dayCell, .dayCellEmpty {
+    aspect-ratio: 1 / 1;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    transition: all 0.2s ease;
+    user-select: none;
+    position: relative;
+}
+
+.dayCell {
+    cursor: pointer;
+    background-color: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    font-weight: 500;
+    color: #212121;
+}
+
+.dayCell:hover {
+    transform: translateY(-2px);
+    border-color: #2196F3;
+    background-color: #F5F5F5;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.15);
+}
+
+.dayCell:active {
+    transform: scale(0.95);
+    animation: clickPulse 0.2s ease;
+}
+
+.dayNumber {
+    font-size: 16px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+}
+
+/* Святкові дні */
+.dayCellHoliday {
+    background-color: #FAFAFA;
+    border-color: #D0D0D0;
+    color: #9E9E9E;
+    position: relative;
+}
+
+.dayCellHoliday .dayNumber {
+    color: #9E9E9E;
+    font-weight: 500;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: #FF6B6B;
+}
+
+.dayCellHoliday::after {
+    content: '🎉';
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.dayCellHoliday:hover {
+    background-color: #F5F5F5;
+    border-color: #FF6B6B;
+}
+
+/* Спрощена підказка */
+.hintSimple {
+    padding-top: 20px;
+    border-top: 1px solid #EEEEEE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-shrink: 0;
+}
+
+.hintItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.hintExample {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    position: relative;
+}
+
+.hintExampleNormal {
+    background-color: #FFFFFF;
+    border: 1px solid #EEEEEE;
+    color: #212121;
+}
+
+.hintExampleHoliday {
+    background-color: #FAFAFA;
+    border: 1px solid #D0D0D0;
+    color: #9E9E9E;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: #FF6B6B;
+}
+
+.hintExampleHoliday::after {
+    content: '🎉';
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.hintText {
+    font-size: 12px;
+    color: #757575;
+    font-weight: 500;
+    text-align: center;
+}
+
+.hintArrow {
+    color: #2196F3;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+@keyframes clickPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+
+/* Мобільна версія */
+@media (max-width: 600px) {
+    .calendarWrapper {
+        padding: 16px;
+        border-radius: 20px;
+        min-height: 500px;
+    }
+    
+    .grid {
+        gap: 4px;
+    }
+    
+    .dayCell, .dayCellEmpty {
+        min-height: 50px;
+        border-radius: 12px;
+    }
+    
+    .dayOfWeek {
+        font-size: 12px;
+        padding: 8px 0;
+    }
+    
+    .dayNumber {
+        font-size: 14px;
+    }
+    
+    .monthTitle {
+        font-size: 20px;
+    }
+    
+    .navButton {
+        padding: 8px 14px;
+        font-size: 18px;
+    }
+    
+    .hintSimple {
+        gap: 24px;
+    }
+    
+    .hintExample {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+    
+    .hintText {
+        font-size: 10px;
+    }
+    
+    .hintArrow {
+        font-size: 16px;
+    }
+}
+
+/* Планшети */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .dayCell, .dayCellEmpty {
+        min-height: 60px;
+    }
+    
+    .calendarWrapper {
+        min-height: 520px;
+    }
+}
+.dayCellDisabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.navButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

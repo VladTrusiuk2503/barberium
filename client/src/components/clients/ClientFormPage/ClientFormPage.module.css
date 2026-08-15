@@ -1,0 +1,244 @@
+﻿/* ClientFormPage.module.css */
+.formPage {
+  min-height: 100vh;
+  background-color: #F8F8F8;
+}
+
+.formPage__content {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.formSection {
+  background-color: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid #F0F0F0;
+}
+
+.mainInfoSection {
+  padding-top: 30px;
+}
+
+.formField {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.formPage__label {
+  display: block;
+  font-weight: 500;
+  color: #212121;
+  font-size: 14px;
+  margin-bottom: 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.formPage__input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #212121;
+  background-color: white;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.formPage__input:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.statCard {
+  flex: 1;
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #E0E0E0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+}
+
+.statValue {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2196F3;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 20px 0;
+}
+
+.actionButtons button {
+  flex: 1;
+}
+
+.bookingsList {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.bookingItem {
+  display: grid;
+  grid-template-columns: 100px 80px 1fr 100px;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: #FAFAFA;
+  margin-bottom: 8px;
+  border: 1px solid #EEEEEE;
+  gap: 16px;
+}
+
+.bookingItem__date {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.bookingItem__time {
+  font-weight: 600;
+  color: #333;
+  font-size: 13px;
+}
+
+.bookingItem__master {
+  font-size: 14px;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bookingItem__price {
+  text-align: right;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2E7D32;
+}
+
+.viewAllButton {
+  margin-top: 16px;
+  width: 100%;
+}
+
+.formPage__subHeader {
+  font-size: 16px;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EEEEEE;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  font-size: 16px;
+  color: #666;
+}
+
+.error {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 16px;
+  margin: 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  border: 1px solid #ffcdd2;
+}
+
+@media (max-width: 767px) {
+  .formPage__content {
+    padding: 16px;
+    gap: 20px;
+  }
+  
+  .formSection {
+    padding: 20px;
+  }
+  
+  .statsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .bookingItem {
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      "date"
+      "time"
+      "master"
+      "price";
+    gap: 8px;
+  }
+  
+  .bookingItem__date {
+    grid-area: date;
+  }
+  
+  .bookingItem__time {
+    grid-area: time;
+  }
+  
+  .bookingItem__master {
+    grid-area: master;
+  }
+  
+  .bookingItem__price {
+    grid-area: price;
+    text-align: left;
+  }
+  
+  .actionButtons {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .formPage__content {
+    max-width: 700px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .formPage__content {
+    max-width: 800px;
+  }
+}

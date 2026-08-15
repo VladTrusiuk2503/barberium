@@ -1,0 +1,46 @@
+# Configuration files with secrets
+**/appsettings.local.json
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/secrets.json
+
+# Dependencies
+**/node_modules/
+**/bin/
+**/obj/
+
+# Logs
+**/*.log
+**/logs/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads
+**/wwwroot/uploads/
+
+# Temp files
+**/*.tmp
+**/*.temp
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Personal / non-portfolio
+barberium-plan.txt
+leadgen/
+lead-invites-sample.csv
+
+# Cursor
+.cursor/

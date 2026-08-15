@@ -1,0 +1,255 @@
+.pageContainer {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.section {
+    background-color: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 16px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.header {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+}
+
+.sectionDescription {
+    margin: 0 0 16px 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.dropZone {
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.dropZone:hover,
+.dropZoneActive {
+    border-color: #2196f3;
+    background: rgba(33, 150, 243, 0.04);
+}
+
+.dropZoneHasFile {
+    border-style: solid;
+    border-color: #2196f3;
+}
+
+.dropZoneText {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.fileName {
+    margin: 8px 0 0;
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.hiddenInput {
+    display: none;
+}
+
+.mappingGrid {
+    display: grid;
+    gap: 12px;
+}
+
+.mappingRow {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 12px;
+    align-items: center;
+}
+
+.mappingLabel {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.mappingLabelRequired::after {
+    content: ' *';
+    color: #e53935;
+}
+
+.mappingSelect {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+.summaryBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #444;
+}
+
+.summaryValid {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.summaryInvalid {
+    color: #c62828;
+    font-weight: 600;
+}
+
+.previewTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.previewTable th {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 2px solid #e0e0e0;
+    color: #666;
+    font-weight: 500;
+}
+
+.previewTable td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+.rowInvalid {
+    background: rgba(229, 57, 53, 0.06);
+}
+
+.rowWarning {
+    background: rgba(255, 152, 0, 0.06);
+}
+
+.issueList {
+    margin: 0;
+    padding-left: 16px;
+    color: #c62828;
+    font-size: 12px;
+}
+
+.warningList {
+    margin: 4px 0 0;
+    padding-left: 16px;
+    color: #e65100;
+    font-size: 12px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.primaryButton {
+    padding: 0 20px;
+    height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: #2196f3;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.primaryButton:hover:not(:disabled) {
+    background: #1976d2;
+}
+
+.primaryButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.secondaryButton {
+    padding: 0 20px;
+    height: 44px;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.errorBanner {
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: rgba(229, 57, 53, 0.08);
+    border: 1px solid rgba(229, 57, 53, 0.2);
+    color: #c62828;
+    font-size: 14px;
+}
+
+.successBanner {
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background: rgba(46, 125, 50, 0.08);
+    border: 1px solid rgba(46, 125, 50, 0.2);
+    color: #2e7d32;
+    font-size: 14px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .mappingRow {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        padding: 12px;
+    }
+
+    .section {
+        padding: 16px;
+    }
+}

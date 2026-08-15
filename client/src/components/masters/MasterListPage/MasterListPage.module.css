@@ -1,0 +1,174 @@
+﻿/* MasterListPage.module.css */
+.mastersPage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.mastersPage__listContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  position: relative;
+  min-height: 500px; /* Забезпечує мінімальну висоту для центрування */
+}
+
+.mastersPage__loadingContainer {
+  flex: 1;
+  position: relative;
+  min-height: 500px;
+  width: 100%;
+}
+
+/* Empty state styles */
+.mastersPage__emptyState {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+}
+
+.mastersPage__emptyStateContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  padding: 20px;
+  transform: translateY(-20px); /* Невелике зміщення вгору для візуального балансу */
+}
+
+.mastersPage__emptyStateIcon {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.mastersPage__emptyStateText {
+  font-size: 18px;
+  color: #666;
+  margin: 0;
+  font-weight: 500;
+}
+
+.mastersPage__emptyStateButton {
+  min-width: 200px;
+}
+
+/* Master item styles */
+.mastersPage__item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: white;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.mastersPage__item:hover {
+  background-color: #f5f5f5;
+}
+
+.mastersPage__avatarContainer {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px; /* Square with slightly rounded corners */
+  overflow: hidden;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.mastersPage__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.defaultAvatar {
+  background-color: #e0e0e0;
+}
+
+.mastersPage__details {
+  flex: 1;
+  min-width: 0;
+}
+
+.mastersPage__name {
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mastersPage__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #666;
+}
+
+.mastersPage__statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mastersPage__arrow {
+  font-size: 20px;
+  color: #999;
+  margin-left: 12px;
+  font-weight: 300;
+}
+
+/* Floating button - hidden on desktop, visible on mobile */
+.mastersPage__floatingButton {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+/* Hide floating button on desktop */
+@media (min-width: 769px) {
+  .mastersPage__floatingButton {
+    display: none;
+  }
+}
+
+/* Show floating button only on mobile */
+@media (max-width: 768px) {
+  .mastersPage__floatingButton {
+    display: block;
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .mastersPage__listContainer {
+    padding: 12px;
+  }
+  
+  .mastersPage__item {
+    padding: 10px 12px;
+  }
+  
+  .mastersPage__avatarContainer {
+    width: 40px;
+    height: 40px;
+  }
+}

@@ -1,0 +1,154 @@
+﻿/* LogoUploader.module.css */
+
+.uploaderContainer {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.logoHint {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #6b7280;
+    text-align: center;
+}
+
+/* Avatar Section - Removed square restrictions */
+.avatarPlaceholder {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    position: relative;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+}
+
+.avatarPlaceholder:hover {
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+
+.avatarPlaceholder.uploading {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.avatarPlaceholder span {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+.avatarImage {
+    width: auto;
+    max-width: 170px;
+    height: auto;
+    max-height: 170px;
+    border-radius: 8px;
+    object-fit: contain;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.defaultCameraIcon {
+    width: auto;
+    max-width: 120px;
+    height: auto;
+    max-height: 120px;
+    padding: 0;
+    border-radius: 8px;
+    opacity: 0.4;
+    border: 1px dashed #afafaf;
+    object-fit: contain;
+}
+
+.uploadingOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #F3F3F3;
+    border-top: 4px solid #2196F3;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Error Message */
+.errorMessage {
+    padding: 12px 16px;
+    background-color: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    color: #c62828;
+    font-size: 14px;
+    text-align: center;
+    max-width: 300px;
+    margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .uploaderContainer {
+        gap: 16px;
+    }
+    
+    .avatarPlaceholder {
+        width: auto;
+    }
+    
+    .avatarImage {
+        max-width: 150px;
+        max-height: 150px;
+    }
+    
+    .defaultCameraIcon {
+        max-width: 100px;
+        max-height: 100px;
+    }
+    
+    .avatarPlaceholder span {
+        font-size: 13px;
+    }
+    
+    .errorMessage {
+        font-size: 12px;
+        padding: 10px 14px;
+        max-width: 260px;
+    }
+}
+
+@media (max-width: 480px) {
+    .avatarImage {
+        max-width: 130px;
+        max-height: 130px;
+    }
+    
+    .defaultCameraIcon {
+        max-width: 90px;
+        max-height: 90px;
+    }
+}
