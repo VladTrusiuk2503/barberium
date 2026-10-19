@@ -1,8 +1,7 @@
 # Barberium
 
-Full-stack SaaS for barbershops: online booking, schedule, clients, payments, and shop admin — built solo as a production product.
-
-> **Portfolio status:** no longer commercially operated. This repository is a clean public snapshot of the codebase for portfolio and freelance work.
+Full-stack SaaS for barbershops: online booking, schedule, clients, payments, and shop admin.
+no longer commercially operated.
 
 ## Stack
 
@@ -55,4 +54,4 @@ render.yaml         Example static hosting blueprint (historical)
 
 ## License
 
-All rights reserved unless otherwise noted. Contact the author for reuse or freelance work.
+This project is provided as **Free Use**. You are free to use, modify, and study the code for personal or educational purposes.
